@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uôn Cắp – World Cup 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* WC2026 Official Palette */
+  --wc-navy:#0C1A35;
+  --wc-navy2:#142244;
+  --wc-navy3:#1A2D55;
+  --wc-blue:#1E56E0;
+  --wc-blue2:#2563EB;
+  --wc-orange:#F97316;
+  --wc-orange2:#EA580C;
+  --wc-gold:#F59E0B;
+  --wc-gold2:#D97706;
+  --wc-gold3:#FCD34D;
+  --wc-red:#EF4444;
+  --wc-green:#22C55E;
+  --wc-green2:#16A34A;
+  --wc-white:#FFFFFF;
+  --wc-gray1:#F8FAFC;
+  --wc-gray2:#E2E8F0;
+  --wc-gray3:#94A3B8;
+  --wc-gray4:#64748B;
+  --wc-gray5:#334155;
+  --wc-gray6:#1E293B;
+  /* Surfaces */
+  --bg:#080E1D;
+  --surface1:#0F1B31;
+  --surface2:#162239;
+  --surface3:#1D2D47;
+  --surface4:#243555;
+  --border1:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --border3:rgba(255,255,255,0.2);
+  --text1:#F1F5F9;
+  --text2:#CBD5E1;
+  --text3:#94A3B8;
+  --text4:#64748B;
+}
+
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text1);min-height:100vh;font-size:14px;line-height:1.5;overflow-x:hidden}
+
+/* ─────────── STARFIELD BG ─────────── */
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse at 20% 20%,rgba(30,86,224,.15) 0%,transparent 50%),
+  radial-gradient(ellipse at 80% 80%,rgba(249,115,22,.1) 0%,transparent 50%),
+  radial-gradient(ellipse at 50% 0%,rgba(245,158,11,.08) 0%,transparent 40%);
+  pointer-events:none;z-index:0}
+
+/* ─────────── HEADER ─────────── */
+.hdr{background:rgba(8,14,29,.95);backdrop-filter:blur(12px);padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:200;border-bottom:2px solid rgba(245,158,11,.4)}
+.hdr::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--wc-blue) 0%,var(--wc-gold) 40%,var(--wc-orange) 70%,var(--wc-blue) 100%);background-size:200% 100%;animation:shimmer 4s linear infinite}
+@keyframes shimmer{0%{background-position:0% 0%}100%{background-position:200% 0%}}
+
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-cup{font-size:28px;line-height:1;filter:drop-shadow(0 0 8px rgba(245,158,11,.6))}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:var(--wc-gold3);text-shadow:0 0 20px rgba(252,211,77,.4)}
+.logo-sub{font-size:9px;font-weight:700;color:var(--wc-orange);letter-spacing:1.5px;text-transform:uppercase;margin-top:-3px}
+
+.nav{display:flex;gap:3px}
+.nav-btn{background:transparent;border:1.5px solid var(--border2);color:var(--text2);padding:7px 14px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700;transition:all .2s;letter-spacing:.3px}
+.nav-btn:hover{background:var(--surface3);border-color:var(--border3);color:var(--text1)}
+.nav-btn.active{background:linear-gradient(135deg,var(--wc-orange2),var(--wc-orange));border-color:var(--wc-orange);color:#fff;box-shadow:0 0 12px rgba(249,115,22,.4)}
+
+.hdr-right{display:flex;align-items:center;gap:8px}
+.pts-chip{background:linear-gradient(135deg,var(--wc-gold2),var(--wc-gold));color:#000;padding:5px 13px;border-radius:20px;font-weight:800;font-size:13px;box-shadow:0 0 10px rgba(245,158,11,.3)}
+.user-lbl{color:var(--text2);font-size:13px;font-weight:600}
+.logout-btn{background:var(--surface3);border:1.5px solid var(--border2);color:var(--text3);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:700;transition:all .2s}
+.logout-btn:hover{border-color:var(--wc-red);color:var(--wc-red)}
+
+/* ─────────── AUTH ─────────── */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;z-index:1}
+.auth-bg-cup{position:fixed;font-size:400px;opacity:.04;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;user-select:none;z-index:0;filter:sepia(1) saturate(3) hue-rotate(10deg)}
+.auth-card{background:var(--surface1);border:2px solid rgba(245,158,11,.25);border-radius:16px;padding:40px 36px;width:440px;max-width:100%;position:relative;z-index:1;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(245,158,11,.08)}
+.auth-card::before{content:'';position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,rgba(245,158,11,.05) 0%,transparent 60%);pointer-events:none}
+.auth-trophy{text-align:center;font-size:60px;margin-bottom:8px;filter:drop-shadow(0 0 16px rgba(245,158,11,.7));animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.auth-title{text-align:center;font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:4px;color:var(--wc-gold3);text-shadow:0 0 30px rgba(252,211,77,.5)}
+.auth-subtitle{text-align:center;font-size:11px;font-weight:700;color:var(--wc-orange);margin:6px 0 20px;text-transform:uppercase;letter-spacing:1.5px}
+.auth-stripe{height:3px;background:linear-gradient(90deg,var(--wc-blue) 0%,var(--wc-gold) 40%,var(--wc-orange) 70%,var(--wc-blue) 100%);border-radius:2px;margin-bottom:24px}
+.auth-tabs{display:flex;background:var(--surface2);border-radius:9px;padding:3px;gap:3px;margin-bottom:22px;border:1px solid var(--border1)}
+.auth-tab{flex:1;padding:9px;border:none;border-radius:7px;cursor:pointer;font-size:13px;font-weight:700;background:transparent;color:var(--text3);transition:all .15s}
+.auth-tab.active{background:var(--surface4);color:var(--wc-gold3);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+
+.fg{margin-bottom:16px}
+.fg label{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--text3);margin-bottom:7px;text-transform:uppercase;letter-spacing:.6px}
+.fg label .req{color:var(--wc-orange)}
+.iw{position:relative}
+.iw input{width:100%;padding:11px 38px 11px 14px;border:1.5px solid var(--border2);border-radius:8px;font-size:14px;font-weight:500;color:var(--text1);background:var(--surface2);outline:none;transition:all .15s}
+.iw input::placeholder{color:var(--text4);font-weight:400}
+.iw input:focus{border-color:var(--wc-blue2);background:var(--surface3);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.iw input.ok{border-color:var(--wc-green)}
+.iw input.err{border-color:var(--wc-red);background:rgba(239,68,68,.05)}
+.iw .ck{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}
+.fhint{font-size:11px;font-weight:500;margin-top:4px;padding-left:2px}
+.fhint.ok{color:var(--wc-green)}.fhint.err{color:var(--wc-red)}.fhint.tip{color:var(--text4)}
+
+.auth-btn{width:100%;padding:13px;border:none;border-radius:9px;font-size:15px;font-weight:800;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;letter-spacing:.5px}
+.auth-btn.login{background:linear-gradient(135deg,var(--wc-blue),var(--wc-blue2));color:#fff;box-shadow:0 4px 16px rgba(30,86,224,.4)}
+.auth-btn.login:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(30,86,224,.5)}
+.auth-btn.reg{background:linear-gradient(135deg,var(--wc-orange2),var(--wc-orange));color:#fff;box-shadow:0 4px 16px rgba(249,115,22,.4)}
+.auth-btn.reg:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(249,115,22,.5)}
+.auth-btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+.auth-err{background:rgba(239,68,68,.1);border:1.5px solid rgba(239,68,68,.3);color:#FCA5A5;font-weight:600;border-radius:8px;padding:10px 14px;font-size:12px;margin-top:10px;display:none}
+.auth-err.show{display:block}
+.auth-suc{background:rgba(34,197,94,.1);border:1.5px solid rgba(34,197,94,.3);color:#86EFAC;font-weight:600;border-radius:8px;padding:10px 14px;font-size:12px;margin-top:10px;display:none}
+.auth-suc.show{display:block}
+.demo-box{background:var(--surface2);border:1px solid var(--border2);border-radius:9px;padding:13px 15px;margin-top:16px}
+.demo-ttl{font-size:10px;font-weight:700;color:var(--text4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px}
+.demo-row{font-size:12px;color:var(--text3);margin:5px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.demo-row code{background:var(--surface4);color:var(--wc-gold3);padding:2px 7px;border-radius:4px;font-size:11px;font-family:monospace;font-weight:700;border:1px solid rgba(245,158,11,.2)}
+
+/* ─────────── MAIN LAYOUT ─────────── */
+.main{padding:18px 20px;max-width:1100px;margin:0 auto;width:100%;position:relative;z-index:1}
+.pg-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.pg-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--text1)}
+.badge{padding:3px 11px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.badge-orange{background:rgba(249,115,22,.2);color:var(--wc-orange);border:1px solid rgba(249,115,22,.3)}
+.badge-blue{background:rgba(30,86,224,.2);color:#93C5FD;border:1px solid rgba(30,86,224,.3)}
+.badge-green{background:rgba(34,197,94,.15);color:var(--wc-green);border:1px solid rgba(34,197,94,.25)}
+.badge-gold{background:rgba(245,158,11,.15);color:var(--wc-gold3);border:1px solid rgba(245,158,11,.25)}
+
+/* filter tabs */
+.fbar{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap}
+.ftab{padding:6px 13px;border-radius:20px;border:1.5px solid var(--border2);background:transparent;cursor:pointer;font-size:11px;font-weight:700;color:var(--text3);transition:all .15s;letter-spacing:.3px}
+.ftab.active{background:var(--wc-navy3);color:var(--wc-gold3);border-color:rgba(245,158,11,.4)}
+.ftab:hover:not(.active){border-color:var(--border3);color:var(--text1)}
+/* Status filter active colors */
+.ftab.stab-upcoming.active{background:rgba(30,86,224,.18);color:#93C5FD;border-color:rgba(30,86,224,.45)}
+.ftab.stab-live.active{background:rgba(245,158,11,.15);color:var(--wc-gold3);border-color:rgba(245,158,11,.45)}
+.ftab.stab-finished.active{background:rgba(34,197,94,.15);color:#86EFAC;border-color:rgba(34,197,94,.45)}
+.ftab.stab-predicted.active{background:rgba(139,92,246,.18);color:#C4B5FD;border-color:rgba(139,92,246,.45)}
+.ftab.stab-unpredicted.active{background:rgba(239,68,68,.13);color:#FCA5A5;border-color:rgba(239,68,68,.4)}
+
+/* WC Banner */
+.wc-banner{background:linear-gradient(135deg,var(--surface2) 0%,var(--surface3) 100%);border-radius:14px;padding:18px 22px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(245,158,11,.2);position:relative;overflow:hidden}
+.wc-banner::before{content:'🏆';position:absolute;right:140px;top:50%;transform:translateY(-50%);font-size:100px;opacity:.06;pointer-events:none}
+.wc-banner h2{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--wc-gold3)}
+.wc-banner p{color:var(--text3);font-size:12px;margin-top:4px;font-weight:500}
+.wc-flags{font-size:28px;letter-spacing:6px}
+.wc-hosts{display:flex;flex-direction:column;align-items:center;gap:2px}
+.wc-host-flags{font-size:22px;letter-spacing:4px}
+.wc-host-lbl{font-size:9px;font-weight:700;color:var(--text4);text-transform:uppercase;letter-spacing:.8px}
+
+/* info box */
+.info-box{background:rgba(30,86,224,.08);border:1px solid rgba(30,86,224,.2);border-radius:9px;padding:11px 14px;font-size:12px;font-weight:600;color:#93C5FD;margin-bottom:13px;display:flex;align-items:flex-start;gap:8px;line-height:1.6}
+
+/* round header */
+.rnd-hdr{background:linear-gradient(135deg,var(--surface2),var(--surface3));border-radius:8px;padding:8px 15px;margin:16px 0 8px;font-family:'Bebas Neue',sans-serif;font-size:14px;font-weight:400;color:var(--wc-gold);letter-spacing:2px;display:flex;align-items:center;gap:8px;border:1px solid rgba(245,158,11,.15)}
+
+/* ─────────── MATCH CARD ─────────── */
+.match-list{display:flex;flex-direction:column;gap:9px}
+.mc{background:var(--surface1);border-radius:13px;border:1px solid var(--border1);overflow:hidden;transition:all .2s}
+.mc:hover{border-color:rgba(245,158,11,.25);box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.mc-head{background:var(--surface2);padding:8px 15px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border1)}
+.mc-round{color:var(--wc-gold3);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1.5px}
+.mc-venue{color:var(--text4);font-size:10px;display:flex;align-items:center;gap:3px;font-weight:500}
+.spill{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.spill.upcoming{background:rgba(30,86,224,.15);color:#93C5FD;border:1px solid rgba(30,86,224,.25)}
+.spill.live{background:rgba(245,158,11,.15);color:var(--wc-gold3);border:1px solid rgba(245,158,11,.3);animation:pulse 2s infinite}
+.spill.finished{background:rgba(34,197,94,.12);color:#86EFAC;border:1px solid rgba(34,197,94,.2)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+.mc-body{padding:15px 17px}
+.match-teams{display:flex;align-items:center;gap:10px}
+.team-side{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+
+.team-name{font-size:12px;font-weight:900;text-align:center;letter-spacing:.6px;color:#fff!important;padding:5px 11px;border-radius:20px;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.8);white-space:nowrap}
+.match-mid{min-width:120px;width:140px;display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0}
+.match-dt{font-size:10px;color:var(--text4);text-align:center;line-height:1.4;font-weight:500}
+.score-box{font-size:26px;font-weight:900;letter-spacing:4px;background:linear-gradient(135deg,var(--wc-gold3),var(--wc-gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.score-lbl{font-size:9px;color:var(--text4);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.vs{font-size:18px;font-weight:900;color:var(--text4)}
+/* ─── Handicap inline (inside match-mid) ─── */
+.hc-box{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%}
+.hc-row{display:flex;align-items:center;justify-content:center;gap:5px;width:100%}
+.hc-team{font-size:10px;font-weight:800;color:var(--text3);letter-spacing:.3px;max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.hc-val{font-size:13px;font-weight:900;padding:2px 9px;border-radius:20px;line-height:1.4;white-space:nowrap}
+.hc-val.gives{background:rgba(239,68,68,.15);color:#FCA5A5;border:1px solid rgba(239,68,68,.3)}
+.hc-val.gets{background:rgba(34,197,94,.12);color:#86EFAC;border:1px solid rgba(34,197,94,.25)}
+.hc-val.even{background:var(--surface3);color:var(--text3);border:1px solid var(--border2)}
+.hc-label{font-size:9px;font-weight:700;color:var(--text4);text-transform:uppercase;letter-spacing:.8px;margin-top:1px}
+.hc-adj{font-size:10px;font-weight:700;color:var(--wc-gold3);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:20px;padding:2px 8px;margin-top:1px}
+
+/* handicap */
+.hcap{background:var(--surface2);border:1px solid rgba(30,86,224,.2);border-radius:9px;padding:9px 13px;margin-top:11px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px}
+.hcap-lbl{color:var(--text3);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.hcap-v{color:#93C5FD;font-weight:700;background:rgba(30,86,224,.12);border:1px solid rgba(30,86,224,.2);padding:3px 10px;border-radius:20px;font-size:11px}
+.hcap-sep{color:var(--text4);font-weight:700}
+.hcap-adj{color:var(--text4);font-size:11px;font-weight:600}
+
+/* predict buttons */
+.pred-row{display:flex;gap:7px;margin-top:11px}
+.pb{flex:1;padding:10px 7px;border-radius:9px;border:1.5px solid var(--border2);background:var(--surface2);cursor:pointer;font-size:11px;font-weight:700;color:var(--text2);transition:all .2s;text-align:center;display:flex;align-items:center;justify-content:center;gap:4px;line-height:1.3}
+.pb:hover:not(:disabled){background:var(--surface3);border-color:rgba(30,86,224,.4);color:var(--text1)}
+.pb.win-b.sel{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.5);color:#86EFAC}
+.pb.draw-b.sel{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.4);color:var(--wc-gold3)}
+.pb.loss-b.sel{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.4);color:#FCA5A5}
+.pb.correct{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.5);color:#86EFAC}
+.pb.wrong{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.4);color:#FCA5A5}
+.pb:disabled{opacity:.45;cursor:default}
+
+.star-btn{width:100%;padding:9px 14px;background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.3);border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;color:var(--wc-gold3);margin-top:9px;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px}
+.star-btn:hover{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.5)}
+.star-on{background:rgba(245,158,11,.1);border:1.5px solid rgba(245,158,11,.35);border-radius:9px;padding:7px 13px;margin-top:8px;font-size:11px;font-weight:700;color:var(--wc-gold3);display:flex;align-items:center;gap:7px}
+
+.result-tag{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;margin-top:9px;border:1px solid}
+.result-tag.correct{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3);color:#86EFAC}
+.result-tag.wrong{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#FCA5A5}
+.result-tag.pending{background:var(--surface2);border-color:var(--border1);color:var(--text4)}
+
+/* ─────────── LEADERBOARD ─────────── */
+.lb-list{display:flex;flex-direction:column;gap:8px}
+.lb-card{background:var(--surface1);border-radius:13px;border:1px solid var(--border1);padding:13px 17px;display:flex;align-items:center;gap:13px;transition:all .2s;cursor:default}
+.lb-card:hover{border-color:var(--border2);background:var(--surface2)}
+.lb-card.me{border-color:rgba(30,86,224,.4);background:rgba(30,86,224,.08)}
+.lb-card.top1{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.06)}
+.lb-rank{font-family:'Bebas Neue',sans-serif;font-size:20px;min-width:34px;text-align:center;color:var(--text4);letter-spacing:1px}
+.lb-rank.r1{color:var(--wc-gold);text-shadow:0 0 10px rgba(245,158,11,.5)}.lb-rank.r2{color:#B0BEC5}.lb-rank.r3{color:#CD7F32}
+.lb-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0;font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+.lb-info{flex:1;min-width:0}
+.lb-name{font-size:14px;font-weight:800;color:var(--text1);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lb-sub{font-size:11px;color:var(--text4);margin-top:3px;font-weight:500}
+.you-tag{background:rgba(30,86,224,.3);color:#93C5FD;font-size:9px;font-weight:800;padding:2px 8px;border-radius:20px;flex-shrink:0;text-transform:uppercase;letter-spacing:.5px;border:1px solid rgba(30,86,224,.3)}
+.lb-pts{text-align:right;flex-shrink:0}
+.lb-pts-n{font-size:20px;font-weight:900;color:var(--wc-gold3)}
+.lb-pts-l{font-size:9px;color:var(--text4);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+
+/* ─────────── PROFILE ─────────── */
+.prof-hero{background:linear-gradient(135deg,var(--surface2) 0%,var(--surface3) 100%);border-radius:14px;padding:22px 24px;margin-bottom:16px;display:flex;align-items:center;gap:18px;border:1px solid rgba(245,158,11,.15);position:relative;overflow:hidden}
+.prof-hero::before{content:'🏆';position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:80px;opacity:.08;pointer-events:none}
+.prof-av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;border:3px solid rgba(245,158,11,.4);flex-shrink:0;font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+.prof-dn{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--text1)}
+.prof-real{font-size:12px;color:var(--text4);margin-top:2px}
+.prof-email{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.08);color:var(--text2);padding:3px 10px;border-radius:20px;font-size:11px;margin-top:6px;font-weight:600;border:1px solid var(--border1)}
+.prof-pts{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--wc-gold3);margin-top:6px;letter-spacing:2px;text-shadow:0 0 20px rgba(252,211,77,.4)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat-card{background:var(--surface1);border-radius:10px;border:1px solid var(--border1);padding:14px;text-align:center}
+.stat-v{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--wc-blue);letter-spacing:2px}
+.stat-l{font-size:10px;color:var(--text4);margin-top:3px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.hist-card{background:var(--surface1);border-radius:9px;border:1px solid var(--border1);padding:11px 14px;display:flex;align-items:center;gap:11px;margin-bottom:7px;transition:all .15s}
+.hist-card:hover{border-color:var(--border2)}
+.hist-match{font-size:13px;font-weight:700;color:var(--text1)}
+.hist-meta{font-size:11px;color:var(--text4);margin-top:2px;font-weight:500}
+.pred-chip{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap;border:1px solid}
+.pred-chip.win{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3);color:#86EFAC}
+.pred-chip.draw{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);color:var(--wc-gold3)}
+.pred-chip.loss{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#FCA5A5}
+.hist-pts{font-size:13px;font-weight:800;min-width:38px;text-align:right;flex-shrink:0}
+.hist-pts.neg{color:#FCA5A5}.hist-pts.zero{color:var(--text4)}.hist-pts.pend{color:var(--text4)}.hist-pts.pos{color:#86EFAC}
+
+/* ─────────── SHOP ─────────── */
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.shop-card{background:var(--surface1);border-radius:14px;border:1px solid rgba(245,158,11,.25);padding:24px;text-align:center;position:relative;overflow:hidden;transition:all .2s}
+.shop-card:hover{border-color:rgba(245,158,11,.5);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.shop-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(245,158,11,.05) 0%,transparent 60%);pointer-events:none}
+.shop-card.disabled{border-color:var(--border1);opacity:.6}
+.shop-card.disabled:hover{transform:none;box-shadow:none}
+.shop-icon{font-size:48px;margin-bottom:12px;filter:drop-shadow(0 2px 8px rgba(245,158,11,.4))}
+.shop-name{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1.5px;color:var(--text1);margin-bottom:8px}
+.shop-desc{font-size:12px;color:var(--text3);margin-bottom:14px;line-height:1.6;font-weight:500}
+.shop-price{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--wc-orange);letter-spacing:2px}
+.shop-price.dim{color:var(--text4)}
+.shop-btn{width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,var(--wc-gold2),var(--wc-gold));color:#000;font-size:13px;font-weight:800;cursor:pointer;margin-top:11px;transition:all .2s;letter-spacing:.3px}
+.shop-btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(245,158,11,.4)}
+.shop-btn:disabled{background:var(--surface3);color:var(--text4);cursor:default;transform:none;box-shadow:none}
+.star-count{display:inline-flex;align-items:center;gap:5px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--wc-gold3);margin-bottom:14px}
+
+/* ─────────── ADMIN ─────────── */
+.adm-section{background:var(--surface1);border-radius:14px;border:1px solid var(--border1);padding:18px 20px;margin-bottom:16px}
+.adm-stitle{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1.5px;color:var(--text1);margin-bottom:14px;padding-bottom:11px;border-bottom:1px solid var(--border1);display:flex;align-items:center;gap:8px}
+.user-row{background:var(--surface2);border:1px solid var(--border1);border-radius:10px;padding:11px 14px;margin-bottom:7px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.user-av{width:38px;height:38px;border-radius:50%;background:rgba(30,86,224,.15);color:#93C5FD;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0;border:1.5px solid rgba(30,86,224,.25);font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+.user-dn{font-size:13px;font-weight:700;color:var(--text1)}
+.user-email{font-size:11px;color:var(--text4);margin-top:1px;font-weight:500}
+.user-pts{font-size:16px;font-weight:900;color:var(--wc-gold3);min-width:52px;text-align:right}
+.sc{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;border:1px solid}
+.sc-active{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.25);color:#86EFAC}
+.sc-banned{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.25);color:#FCA5A5}
+.u-btn{padding:6px 12px;border:1.5px solid var(--border2);border-radius:7px;background:transparent;cursor:pointer;font-size:11px;font-weight:700;color:var(--text3);transition:all .15s}
+.u-btn:hover{border-color:var(--wc-blue2);color:#93C5FD;background:rgba(30,86,224,.1)}
+.u-btn.danger:hover{border-color:var(--wc-red);color:#FCA5A5;background:rgba(239,68,68,.1)}
+.u-btn.delete{border-color:rgba(239,68,68,.25);color:#FCA5A5}
+.u-btn.delete:hover{border-color:var(--wc-red);color:#fff;background:rgba(239,68,68,.25)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:var(--surface1);border:1.5px solid rgba(239,68,68,.4);border-radius:14px;padding:28px 28px 22px;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 30px rgba(239,68,68,.1)}
+.modal-icon{font-size:42px;text-align:center;margin-bottom:10px}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--wc-red);text-align:center;margin-bottom:6px}
+.modal-msg{font-size:13px;color:var(--text2);text-align:center;line-height:1.6;margin-bottom:20px}
+.modal-msg strong{color:var(--wc-gold3)}
+.modal-btns{display:flex;gap:9px}
+.modal-btn{flex:1;padding:11px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;transition:all .2s;border:none;letter-spacing:.3px}
+.modal-btn.cancel{background:var(--surface3);color:var(--text2);border:1.5px solid var(--border2)}
+.modal-btn.cancel:hover{border-color:var(--border3);color:var(--text1)}
+.modal-btn.confirm{background:linear-gradient(135deg,#DC2626,var(--wc-red));color:#fff;box-shadow:0 4px 14px rgba(239,68,68,.4)}
+.modal-btn.confirm:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(239,68,68,.5)}
+
+.amr{background:var(--surface2);border:1px solid var(--border1);border-radius:10px;padding:11px 13px;margin-bottom:7px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.amr-name{font-size:12px;font-weight:700;color:var(--text1)}
+.amr-meta{font-size:10px;color:var(--text4);margin-top:2px;font-weight:500}
+.adm-lbl{font-size:9px;font-weight:700;color:var(--text4);text-transform:uppercase;letter-spacing:.5px;text-align:center;margin-bottom:2px}
+.ai{padding:7px 9px;border:1.5px solid var(--border2);border-radius:7px;font-size:13px;text-align:center;outline:none;color:var(--text1);background:var(--surface3);font-weight:700;width:58px;transition:border-color .15s}
+.ai:focus{border-color:var(--wc-blue2)}
+.score-pair{display:flex;align-items:center;gap:3px}
+.sep-v{width:1.5px;height:38px;background:var(--border1);margin:0 3px;flex-shrink:0}
+.abtn{padding:8px 13px;border:none;border-radius:8px;cursor:pointer;font-size:12px;font-weight:800;transition:all .15s;display:flex;align-items:center;gap:4px;white-space:nowrap;letter-spacing:.3px}
+.abtn-save{background:rgba(30,86,224,.2);color:#93C5FD;border:1.5px solid rgba(30,86,224,.3)}
+.abtn-save:hover{background:var(--wc-blue2);color:#fff;border-color:var(--wc-blue2)}
+.abtn-res{background:rgba(34,197,94,.15);color:#86EFAC;border:1.5px solid rgba(34,197,94,.25)}
+.abtn-res:hover{background:var(--wc-green2);color:#fff;border-color:var(--wc-green2)}
+.abtn-calc{background:rgba(249,115,22,.15);color:var(--wc-orange);border:1.5px solid rgba(249,115,22,.25)}
+.abtn-calc:hover{background:var(--wc-orange2);color:#fff;border-color:var(--wc-orange2)}
+.abtn-reset{background:rgba(239,68,68,.1);border:1.5px solid rgba(239,68,68,.3);color:#FCA5A5}
+.abtn-reset:hover{background:rgba(239,68,68,.22);border-color:rgba(239,68,68,.55);color:#fff}
+.rc{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap;border:1px solid}
+.rc-win{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3);color:#86EFAC}
+.rc-draw{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);color:var(--wc-gold3)}
+.rc-loss{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#FCA5A5}
+
+/* ─────────── TOAST ─────────── */
+.toast{position:fixed;bottom:22px;right:22px;padding:12px 18px;border-radius:10px;font-size:13px;font-weight:700;z-index:9999;transform:translateY(90px);opacity:0;transition:all .25s;max-width:300px;display:flex;align-items:center;gap:9px;border:1px solid;backdrop-filter:blur(8px)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3);color:#86EFAC}
+.toast.error{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.3);color:#FCA5A5}
+.toast.info{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.25);color:var(--wc-gold3)}
+
+.empty-state{text-align:center;color:var(--text4);padding:50px;font-size:13px;font-weight:600}
+
+/* ─────────── COUNTRY KIT COLORS (Home jersey primary color) ─────────── */
+[class^="cn-"],[class*=" cn-"]{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800;color:#fff!important;letter-spacing:.3px;text-shadow:0 1px 3px rgba(0,0,0,.7)!important;line-height:1.4}
+.cn-mexico{background:#006847!important}
+.cn-southafrica{background:#007A4D!important}
+.cn-southkorea{background:#C8102E!important}
+.cn-czechia{background:#D7141A!important}
+.cn-canada{background:#C8102E!important}
+.cn-bosnia{background:#002395!important}
+.cn-qatar{background:#8D1B3D!important}
+.cn-switzerland{background:#E30A17!important}
+.cn-brazil{background:#009C3B!important}
+.cn-morocco{background:#C1272D!important}
+.cn-haiti{background:#00209F!important}
+.cn-scotland{background:#0065BD!important}
+.cn-usa{background:#002868!important}
+.cn-paraguay{background:#D52B1E!important}
+.cn-australia{background:#FFD700!important;color:#000!important;text-shadow:none!important}
+.cn-turkey{background:#E30A17!important}
+.cn-germany{background:#ffffff!important;color:#000!important;text-shadow:none!important;border:1.5px solid #ccc!important}
+.cn-curacao{background:#002B7F!important}
+.cn-netherlands{background:#FF6600!important}
+.cn-japan{background:#003087!important}
+.cn-ivorycoast{background:#F77F00!important}
+.cn-ecuador{background:#FFD100!important;color:#000!important;text-shadow:none!important}
+.cn-sweden{background:#006AA7!important}
+.cn-tunisia{background:#E70013!important}
+.cn-spain{background:#C60B1E!important}
+.cn-capeverde{background:#003893!important}
+.cn-belgium{background:#EF3340!important}
+.cn-egypt{background:#C8102E!important}
+.cn-saudiarabia{background:#006C35!important}
+.cn-uruguay{background:#5EB6E4!important}
+.cn-iran{background:#239F40!important}
+.cn-newzealand{background:#00247D!important}
+.cn-france{background:#002395!important}
+.cn-senegal{background:#ffffff!important;color:#000!important;text-shadow:none!important;border:1.5px solid #ccc!important}
+.cn-iraq{background:#CE1126!important}
+.cn-norway{background:#EF2B2D!important}
+.cn-argentina{background:#75AADB!important}
+.cn-algeria{background:#006233!important}
+.cn-austria{background:#ED2939!important}
+.cn-jordan{background:#007A3D!important}
+.cn-portugal{background:#006600!important}
+.cn-drcongo{background:#007FFF!important}
+.cn-england{background:#ffffff!important;color:#000!important;text-shadow:none!important;border:1.5px solid #ccc!important}
+.cn-croatia{background:#EE2020!important}
+.cn-ghana{background:#006B3F!important}
+.cn-panama{background:#DA121A!important}
+.cn-uzbekistan{background:#1EB53A!important}
+.cn-colombia{background:#FCD116!important;color:#000!important;text-shadow:none!important}
+
+/* ─────────── SCROLLBAR ─────────── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--surface4);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--wc-gray4)}
+</style>
+
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, set, get, onValue, update, child } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  
+  const firebaseConfig = {
+    apiKey: "AIzaSyAQbyC4qerWnpZeENBvesJ3iGmjHi-D2ag",
+    authDomain: "uoncup2026.firebaseapp.com",
+    databaseURL: "https://uoncup2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "uoncup2026",
+    storageBucket: "uoncup2026.firebasestorage.app",
+    messagingSenderId: "582938554794",
+    appId: "1:582938554794:web:7a1fc3e8f6318e27353bd3",
+    measurementId: "G-GEC0GQNR3D"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // Expose firebase helpers to global scope for use in main script
+  window._fb = { db, ref, set, get, onValue, update, child };
+  window._fbReady = true;
+  window.dispatchEvent(new Event('fb-ready'));
+</script>
+
+<div id="app"><div style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:#94A3B8;font-size:13px;font-weight:600"><div style="font-size:48px;animation:float 2s ease-in-out infinite">🏆</div><div>Đang kết nối Firebase...</div></div></div>
+<div id="toast" class="toast"></div>
+
+<script>
+const SK={u:'uc6_u',p:'uc6_p',m:'uc6_m',s:'uc6_s',st:'uc6_st',su:'uc6_su'};
+
+const F=()=>'';
+
+// Country CSS color classes
+const CC={
+'Mexico':'cn-mexico','South Africa':'cn-southafrica','South Korea':'cn-southkorea','Czechia':'cn-czechia',
+'Canada':'cn-canada','Bosnia & Herzegovina':'cn-bosnia','Qatar':'cn-qatar','Switzerland':'cn-switzerland',
+'Brazil':'cn-brazil','Morocco':'cn-morocco','Haiti':'cn-haiti','Scotland':'cn-scotland',
+'USA':'cn-usa','Paraguay':'cn-paraguay','Australia':'cn-australia','Türkiye':'cn-turkey',
+'Germany':'cn-germany','Curaçao':'cn-curacao','Netherlands':'cn-netherlands','Japan':'cn-japan',
+'Ivory Coast':'cn-ivorycoast','Ecuador':'cn-ecuador','Sweden':'cn-sweden','Tunisia':'cn-tunisia',
+'Spain':'cn-spain','Cape Verde':'cn-capeverde','Belgium':'cn-belgium','Egypt':'cn-egypt',
+'Saudi Arabia':'cn-saudiarabia','Uruguay':'cn-uruguay','Iran':'cn-iran','New Zealand':'cn-newzealand',
+'France':'cn-france','Senegal':'cn-senegal','Iraq':'cn-iraq','Norway':'cn-norway',
+'Argentina':'cn-argentina','Algeria':'cn-algeria','Austria':'cn-austria','Jordan':'cn-jordan',
+'Portugal':'cn-portugal','DR Congo':'cn-drcongo','England':'cn-england','Croatia':'cn-croatia',
+'Ghana':'cn-ghana','Panama':'cn-panama','Uzbekistan':'cn-uzbekistan','Colombia':'cn-colombia',
+};
+const CN=(t,extra='')=>`<span class="${CC[t]||''} ${extra}" style="font-weight:800">${t}</span>`;
+
+const RND={g:'Vòng Bảng',r32:'Vòng 32',r16:'Vòng 16',qf:'Tứ Kết',sf:'Bán Kết',tp:'Hạng Ba',f:'Chung Kết'};
+const RICO={g:'⚽',r32:'🏟️',r16:'⚡',qf:'🔥',sf:'💥',tp:'🥉',f:'🏆'};
+const RORD=['g','r32','r16','qf','sf','tp','f'];
+// ─── SCORING RULES (FIFA WC2026) ───
+// Correct prediction: +0 points, Wrong prediction: +PEN[round] (negative)
+// Star card: đúng +50 (không nhân round), sai +0
+const PEN={g:-10,r32:-30,r16:-50,qf:-60,sf:-120,tp:-200,f:-200};
+const PTS_OK={g:0,r32:0,r16:0,qf:0,sf:0,tp:0,f:0};
+
+// ─── FIFA WC2026 GROUP STANDINGS ENGINE ───
+// Each group has 4 teams → 3 matches each
+// Points: W=3, D=1, L=0; tiebreakers: pts > GD > GF > H2H pts > H2H GD > H2H GF > lots
+function calcGroupStandings(){
+  const groups={};
+  const GROUPS=['A','B','C','D','E','F','G','H','I','J','K','L'];
+  GROUPS.forEach(g=>{ groups[g]={}; });
+
+  // Init team records from group matches
+  S.matches.filter(m=>m.round==='g').forEach(m=>{
+    [m.team1,m.team2].forEach(t=>{
+      const g=m.group;
+      if(!groups[g][t]) groups[g][t]={team:t,group:g,mp:0,w:0,d:0,l:0,gf:0,ga:0,gd:0,pts:0};
+    });
+    if(m.score1===null||m.score2===null)return;
+    const s1=m.score1,s2=m.score2;
+    const t1=groups[m.group][m.team1];
+    const t2=groups[m.group][m.team2];
+    if(!t1||!t2)return;
+    t1.mp++;t2.mp++;
+    t1.gf+=s1;t1.ga+=s2;t2.gf+=s2;t2.ga+=s1;
+    t1.gd=t1.gf-t1.ga;t2.gd=t2.gf-t2.ga;
+    if(s1>s2){t1.w++;t1.pts+=3;t2.l++;}
+    else if(s1<s2){t2.w++;t2.pts+=3;t1.l++;}
+    else{t1.d++;t1.pts++;t2.d++;t2.pts++;}
+  });
+
+  // Sort each group: pts > GD > GF > team name (fallback)
+  const sorted={};
+  Object.entries(groups).forEach(([g,teams])=>{
+    const arr=Object.values(teams);
+    arr.sort((a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf||a.team.localeCompare(b.team));
+    sorted[g]=arr;
+  });
+  return sorted;
+}
+
+// Get winner/runner-up of a group (returns team name or placeholder)
+function getGroupWinner(grp,pos){
+  const standings=calcGroupStandings();
+  const arr=standings[grp]||[];
+  // pos=0 → winner, pos=1 → runner-up
+  // Only return real team if all 3 group matches are played (each team played 3 games)
+  const teams=arr.map(x=>x.team);
+  const grpMatches=S.matches.filter(m=>m.round==='g'&&m.group===grp);
+  const played=grpMatches.filter(m=>m.score1!==null).length;
+  if(played<3) return pos===0?'Winner '+grp:'Runner-up '+grp; // not all matches done
+  if(arr[pos]) return arr[pos].team;
+  return pos===0?'Winner '+grp:'Runner-up '+grp;
+}
+
+// Determine best 3rd-place teams (8 out of 12 groups advance)
+// Sort all 3rd-placed teams by pts > GD > GF
+function getBest3rds(){
+  const standings=calcGroupStandings();
+  const thirds=[];
+  Object.entries(standings).forEach(([g,arr])=>{
+    if(arr.length<3)return;
+    const grpMatches=S.matches.filter(m=>m.round==='g'&&m.group===g);
+    const played=grpMatches.filter(m=>m.score1!==null).length;
+    if(played<3) return; // group not complete
+    thirds.push({...arr[2],group:g});
+  });
+  thirds.sort((a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf||a.team.localeCompare(b.team));
+  return thirds.slice(0,8); // best 8 of 12 third-place teams
+}
+
+function getBest3rd(rank){
+  // rank: 1-8
+  const b=getBest3rds();
+  if(b[rank-1])return b[rank-1].team;
+  return'Best 3rd #'+rank;
+}
+
+// ─── BRACKET RESOLVER: fills team names into knockout matches ───
+// Returns a map of matchId → {team1, team2} resolved from results
+function resolveKnockout(){
+  const res={};
+
+  // Helper: get winner/loser of a match by id
+  const mById=id=>S.matches.find(x=>x.id===id);
+  const winner=m=>{
+    if(!m||m.score1===null)return null;
+    if(m.score1>m.score2)return m.team1;
+    if(m.score2>m.score1)return m.team2;
+    // Draw in knockout → use penalties field if present, else team1 (admin should set)
+    return m.penWinner||m.team1;
+  };
+  const loser=m=>{
+    const w=winner(m);if(!w)return null;
+    return w===m.team1?m.team2:m.team1;
+  };
+
+  // ─ Round of 32 (match ids 73-88) ─
+  // Pre-defined slot assignments per FIFA WC2026 bracket
+  // Slots reference group positions
+  const r32Slots=[
+    // id=73: Runner-up A vs Runner-up B
+    {id:73, t1:()=>getGroupWinner('A',1), t2:()=>getGroupWinner('B',1)},
+    // id=74: Winner C vs Runner-up F
+    {id:74, t1:()=>getGroupWinner('C',0), t2:()=>getGroupWinner('F',1)},
+    // id=75: Winner E vs Best 3rd #1
+    {id:75, t1:()=>getGroupWinner('E',0), t2:()=>getBest3rd(1)},
+    // id=76: Winner F vs Runner-up C
+    {id:76, t1:()=>getGroupWinner('F',0), t2:()=>getGroupWinner('C',1)},
+    // id=77: Runner-up E vs Runner-up I
+    {id:77, t1:()=>getGroupWinner('E',1), t2:()=>getGroupWinner('I',1)},
+    // id=78: Winner I vs Best 3rd #2
+    {id:78, t1:()=>getGroupWinner('I',0), t2:()=>getBest3rd(2)},
+    // id=79: Winner A vs Best 3rd #3
+    {id:79, t1:()=>getGroupWinner('A',0), t2:()=>getBest3rd(3)},
+    // id=80: Winner L vs Best 3rd #4
+    {id:80, t1:()=>getGroupWinner('L',0), t2:()=>getBest3rd(4)},
+    // id=81: Winner G vs Best 3rd #5
+    {id:81, t1:()=>getGroupWinner('G',0), t2:()=>getBest3rd(5)},
+    // id=82: Winner D vs Best 3rd #6
+    {id:82, t1:()=>getGroupWinner('D',0), t2:()=>getBest3rd(6)},
+    // id=83: Winner H vs Runner-up J
+    {id:83, t1:()=>getGroupWinner('H',0), t2:()=>getGroupWinner('J',1)},
+    // id=84: Runner-up K vs Runner-up L
+    {id:84, t1:()=>getGroupWinner('K',1), t2:()=>getGroupWinner('L',1)},
+    // id=85: Winner B vs Best 3rd #7
+    {id:85, t1:()=>getGroupWinner('B',0), t2:()=>getBest3rd(7)},
+    // id=86: Runner-up D vs Runner-up G
+    {id:86, t1:()=>getGroupWinner('D',1), t2:()=>getGroupWinner('G',1)},
+    // id=87: Winner J vs Runner-up H
+    {id:87, t1:()=>getGroupWinner('J',0), t2:()=>getGroupWinner('H',1)},
+    // id=88: Winner K vs Best 3rd #8
+    {id:88, t1:()=>getGroupWinner('K',0), t2:()=>getBest3rd(8)},
+  ];
+  r32Slots.forEach(s=>{ res[s.id]={team1:s.t1(),team2:s.t2()}; });
+
+  // ─ Round of 16 (match ids 89-96) ─
+  // W M73 vs W M75, W M74 vs W M77, W M76 vs W M78, W M79 vs W M80
+  // W M83 vs W M84, W M81 vs W M82, W M86 vs W M88, W M85 vs W M87
+  const r16Pairs=[[89,73,75],[90,74,77],[91,76,78],[92,79,80],[93,83,84],[94,81,82],[95,86,88],[96,85,87]];
+  r16Pairs.forEach(([rid,m1id,m2id])=>{
+    const m1=mById(m1id),m2=mById(m2id);
+    const w1=winner(m1),w2=winner(m2);
+    res[rid]={
+      team1:w1||(res[m1id]?'W '+res[m1id].team1.split(' ').slice(-1)[0]:'W M'+m1id),
+      team2:w2||(res[m2id]?'W '+res[m2id].team1.split(' ').slice(-1)[0]:'W M'+m2id),
+    };
+  });
+
+  // ─ QF (match ids 97-100) ─
+  const qfPairs=[[97,89,90],[98,91,92],[99,93,94],[100,95,96]];
+  qfPairs.forEach(([rid,m1id,m2id])=>{
+    const m1=mById(m1id),m2=mById(m2id);
+    const w1=winner(m1),w2=winner(m2);
+    res[rid]={team1:w1||'W R16 #'+(rid-96),team2:w2||'W R16 #'+(rid-95)};
+  });
+
+  // ─ SF (match ids 101-102) ─
+  [[101,97,98],[102,99,100]].forEach(([rid,m1id,m2id])=>{
+    const m1=mById(m1id),m2=mById(m2id);
+    res[rid]={team1:winner(m1)||'W QF #'+(rid-100),team2:winner(m2)||'W QF #'+(rid-99)};
+  });
+
+  // ─ 3rd place (103) & Final (104) ─
+  const sf1=mById(101),sf2=mById(102);
+  res[103]={team1:loser(sf1)||'SF Loser 1',team2:loser(sf2)||'SF Loser 2'};
+  res[104]={team1:winner(sf1)||'SF Winner 1',team2:winner(sf2)||'SF Winner 2'};
+
+  return res;
+}
+
+// Apply resolved bracket names to matches in state (non-destructive display)
+// Returns a map matchId→{team1,team2} for display overlay
+let _bracketCache=null;
+function getBracket(){
+  _bracketCache=resolveKnockout();
+  return _bracketCache;
+}
+
+// Get display name for a match team slot (uses bracket resolution)
+function getMatchTeam(m,slot,bracket){
+  const b=bracket&&bracket[m.id];
+  if(b)return slot===1?b.team1:b.team2;
+  return slot===1?m.team1:m.team2;
+}
+
+
+function mkm(id,grp,t1,t2,date,h,m,venue,rnd){
+  const d=new Date(date+'T'+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':00');
+  d.setHours(d.getHours()+11);
+  return{id,group:grp,team1:t1,team2:t2,round:rnd||'g',venue,date:d.toISOString(),score1:null,score2:null,handicap1:0,handicap2:0};
+}
+
+function genMatches(){
+  const M=[];let id=1;
+  const a=(g,t1,t2,date,h,m,venue,rnd)=>M.push(mkm(id++,g,t1,t2,date,h,m,venue,rnd));
+  // GROUP STAGE
+  a('A','Mexico','South Africa','2026-06-11',15,0,'Estadio Azteca, Mexico City');
+  a('A','South Korea','Czechia','2026-06-11',22,0,'Estadio Akron, Zapopan');
+  a('B','Canada','Bosnia & Herzegovina','2026-06-12',15,0,'BMO Field, Toronto');
+  a('D','USA','Paraguay','2026-06-12',21,0,'SoFi Stadium, Los Angeles');
+  a('B','Qatar','Switzerland','2026-06-13',15,0,"Levi's Stadium, Santa Clara");
+  a('C','Brazil','Morocco','2026-06-13',18,0,'MetLife Stadium, New Jersey');
+  a('C','Haiti','Scotland','2026-06-13',21,0,'Gillette Stadium, Boston');
+  a('D','Australia','Türkiye','2026-06-14',0,0,'BC Place, Vancouver');
+  a('E','Germany','Curaçao','2026-06-14',13,0,'NRG Stadium, Houston');
+  a('F','Netherlands','Japan','2026-06-14',16,0,'AT&T Stadium, Dallas');
+  a('E','Ivory Coast','Ecuador','2026-06-14',19,0,'Lincoln Financial Field, Philadelphia');
+  a('F','Sweden','Tunisia','2026-06-14',22,0,'Estadio BBVA, Monterrey');
+  a('H','Spain','Cape Verde','2026-06-15',12,0,'Mercedes-Benz Stadium, Atlanta');
+  a('G','Belgium','Egypt','2026-06-15',15,0,'Lumen Field, Seattle');
+  a('H','Saudi Arabia','Uruguay','2026-06-15',18,0,'Hard Rock Stadium, Miami');
+  a('G','Iran','New Zealand','2026-06-15',21,0,'SoFi Stadium, Los Angeles');
+  a('I','France','Senegal','2026-06-16',15,0,'MetLife Stadium, New Jersey');
+  a('I','Iraq','Norway','2026-06-16',18,0,'Gillette Stadium, Boston');
+  a('J','Argentina','Algeria','2026-06-16',21,0,'Arrowhead Stadium, Kansas City');
+  a('J','Austria','Jordan','2026-06-17',0,0,"Levi's Stadium, Santa Clara");
+  a('K','Portugal','DR Congo','2026-06-17',13,0,'NRG Stadium, Houston');
+  a('L','England','Croatia','2026-06-17',16,0,'AT&T Stadium, Dallas');
+  a('L','Ghana','Panama','2026-06-17',19,0,'BMO Field, Toronto');
+  a('K','Uzbekistan','Colombia','2026-06-17',22,0,'Estadio Azteca, Mexico City');
+  a('A','Czechia','South Africa','2026-06-18',12,0,'Mercedes-Benz Stadium, Atlanta');
+  a('B','Switzerland','Bosnia & Herzegovina','2026-06-18',15,0,'SoFi Stadium, Los Angeles');
+  a('B','Canada','Qatar','2026-06-18',18,0,'BC Place, Vancouver');
+  a('A','Mexico','South Korea','2026-06-18',21,0,'Estadio Akron, Zapopan');
+  a('D','USA','Australia','2026-06-19',15,0,'Lumen Field, Seattle');
+  a('C','Scotland','Morocco','2026-06-19',18,0,'Gillette Stadium, Boston');
+  a('C','Brazil','Haiti','2026-06-19',20,30,'Lincoln Financial Field, Philadelphia');
+  a('D','Türkiye','Paraguay','2026-06-19',23,0,"Levi's Stadium, Santa Clara");
+  a('F','Netherlands','Sweden','2026-06-20',13,0,'NRG Stadium, Houston');
+  a('E','Germany','Ivory Coast','2026-06-20',16,0,'BMO Field, Toronto');
+  a('E','Ecuador','Curaçao','2026-06-20',20,0,'Arrowhead Stadium, Kansas City');
+  a('F','Tunisia','Japan','2026-06-21',0,0,'Estadio BBVA, Monterrey');
+  a('H','Spain','Saudi Arabia','2026-06-21',12,0,'Mercedes-Benz Stadium, Atlanta');
+  a('G','Belgium','Iran','2026-06-21',15,0,'SoFi Stadium, Los Angeles');
+  a('H','Uruguay','Cape Verde','2026-06-21',18,0,'Hard Rock Stadium, Miami');
+  a('G','New Zealand','Egypt','2026-06-21',21,0,'BC Place, Vancouver');
+  a('J','Argentina','Austria','2026-06-22',13,0,'AT&T Stadium, Dallas');
+  a('I','France','Iraq','2026-06-22',17,0,'Lincoln Financial Field, Philadelphia');
+  a('I','Norway','Senegal','2026-06-22',20,0,'MetLife Stadium, New Jersey');
+  a('J','Jordan','Algeria','2026-06-22',23,0,"Levi's Stadium, Santa Clara");
+  a('K','Portugal','Uzbekistan','2026-06-23',13,0,'NRG Stadium, Houston');
+  a('L','England','Ghana','2026-06-23',16,0,'Gillette Stadium, Boston');
+  a('L','Panama','Croatia','2026-06-23',19,0,'BMO Field, Toronto');
+  a('K','Colombia','DR Congo','2026-06-23',22,0,'Estadio Akron, Zapopan');
+  a('B','Switzerland','Canada','2026-06-24',15,0,'BC Place, Vancouver');
+  a('B','Bosnia & Herzegovina','Qatar','2026-06-24',15,0,'Lumen Field, Seattle');
+  a('C','Scotland','Brazil','2026-06-24',18,0,'Hard Rock Stadium, Miami');
+  a('C','Morocco','Haiti','2026-06-24',18,0,'Mercedes-Benz Stadium, Atlanta');
+  a('A','Czechia','Mexico','2026-06-24',21,0,'Estadio Azteca, Mexico City');
+  a('A','South Africa','South Korea','2026-06-24',21,0,'Estadio BBVA, Monterrey');
+  a('E','Curaçao','Ivory Coast','2026-06-25',16,0,'Lincoln Financial Field, Philadelphia');
+  a('E','Ecuador','Germany','2026-06-25',16,0,'MetLife Stadium, New Jersey');
+  a('F','Japan','Sweden','2026-06-25',19,0,'AT&T Stadium, Dallas');
+  a('F','Tunisia','Netherlands','2026-06-25',19,0,'Arrowhead Stadium, Kansas City');
+  a('D','Türkiye','USA','2026-06-25',22,0,'SoFi Stadium, Los Angeles');
+  a('D','Paraguay','Australia','2026-06-25',22,0,"Levi's Stadium, Santa Clara");
+  a('I','Norway','France','2026-06-26',15,0,'Gillette Stadium, Boston');
+  a('I','Senegal','Iraq','2026-06-26',15,0,'BMO Field, Toronto');
+  a('H','Cape Verde','Saudi Arabia','2026-06-26',20,0,'NRG Stadium, Houston');
+  a('H','Uruguay','Spain','2026-06-26',20,0,'Estadio Akron, Zapopan');
+  a('G','Egypt','Iran','2026-06-26',23,0,'Lumen Field, Seattle');
+  a('G','New Zealand','Belgium','2026-06-26',23,0,'BC Place, Vancouver');
+  a('L','Panama','England','2026-06-27',17,0,'MetLife Stadium, New Jersey');
+  a('L','Croatia','Ghana','2026-06-27',17,0,'Lincoln Financial Field, Philadelphia');
+  a('K','Colombia','Portugal','2026-06-27',19,30,'Hard Rock Stadium, Miami');
+  a('K','DR Congo','Uzbekistan','2026-06-27',19,30,'Mercedes-Benz Stadium, Atlanta');
+  a('J','Algeria','Austria','2026-06-27',22,0,'Arrowhead Stadium, Kansas City');
+  a('J','Jordan','Argentina','2026-06-27',22,0,'AT&T Stadium, Dallas');
+  // ROUND OF 32
+  a('R32','Runner-up A','Runner-up B','2026-06-28',15,0,'SoFi Stadium, Los Angeles','r32');
+  a('R32','Winner C','Runner-up F','2026-06-29',13,0,'NRG Stadium, Houston','r32');
+  a('R32','Winner E','Best 3rd #1','2026-06-29',16,30,'Gillette Stadium, Boston','r32');
+  a('R32','Winner F','Runner-up C','2026-06-29',21,0,'Estadio BBVA, Monterrey','r32');
+  a('R32','Runner-up E','Runner-up I','2026-06-30',13,0,'AT&T Stadium, Dallas','r32');
+  a('R32','Winner I','Best 3rd #2','2026-06-30',17,0,'MetLife Stadium, New Jersey','r32');
+  a('R32','Winner A','Best 3rd #3','2026-06-30',21,0,'Estadio Azteca, Mexico City','r32');
+  a('R32','Winner L','Best 3rd #4','2026-07-01',12,0,'Mercedes-Benz Stadium, Atlanta','r32');
+  a('R32','Winner G','Best 3rd #5','2026-07-01',16,0,'Lumen Field, Seattle','r32');
+  a('R32','Winner D','Best 3rd #6','2026-07-01',20,0,"Levi's Stadium, Santa Clara",'r32');
+  a('R32','Winner H','Runner-up J','2026-07-02',15,0,'SoFi Stadium, Los Angeles','r32');
+  a('R32','Runner-up K','Runner-up L','2026-07-02',19,0,'BMO Field, Toronto','r32');
+  a('R32','Winner B','Best 3rd #7','2026-07-02',23,0,'BC Place, Vancouver','r32');
+  a('R32','Runner-up D','Runner-up G','2026-07-03',14,0,'AT&T Stadium, Dallas','r32');
+  a('R32','Winner J','Runner-up H','2026-07-03',18,0,'Hard Rock Stadium, Miami','r32');
+  a('R32','Winner K','Best 3rd #8','2026-07-03',21,30,'Arrowhead Stadium, Kansas City','r32');
+  // ROUND OF 16
+  a('R16','W M73','W M75','2026-07-04',13,0,'NRG Stadium, Houston','r16');
+  a('R16','W M74','W M77','2026-07-04',17,0,'Lincoln Financial Field, Philadelphia','r16');
+  a('R16','W M76','W M78','2026-07-05',16,0,'MetLife Stadium, New Jersey','r16');
+  a('R16','W M79','W M80','2026-07-05',20,0,'Estadio Azteca, Mexico City','r16');
+  a('R16','W M83','W M84','2026-07-06',15,0,'AT&T Stadium, Dallas','r16');
+  a('R16','W M81','W M82','2026-07-06',20,0,'Lumen Field, Seattle','r16');
+  a('R16','W M86','W M88','2026-07-07',12,0,'Mercedes-Benz Stadium, Atlanta','r16');
+  a('R16','W M85','W M87','2026-07-07',16,0,'BC Place, Vancouver','r16');
+  // QF
+  a('QF','W R16 #1','W R16 #2','2026-07-09',16,0,'Gillette Stadium, Boston','qf');
+  a('QF','W R16 #3','W R16 #4','2026-07-10',15,0,'SoFi Stadium, Los Angeles','qf');
+  a('QF','W R16 #5','W R16 #6','2026-07-11',17,0,'Hard Rock Stadium, Miami','qf');
+  a('QF','W R16 #7','W R16 #8','2026-07-11',21,0,'Arrowhead Stadium, Kansas City','qf');
+  // SF
+  a('SF','W QF #1','W QF #2','2026-07-14',15,0,'AT&T Stadium, Dallas','sf');
+  a('SF','W QF #3','W QF #4','2026-07-15',15,0,'Mercedes-Benz Stadium, Atlanta','sf');
+  // TP & F
+  a('TP','SF Loser 1','SF Loser 2','2026-07-18',17,0,'Hard Rock Stadium, Miami','tp');
+  a('F','SF Winner 1','SF Winner 2','2026-07-19',15,0,'MetLife Stadium, New Jersey','f');
+  return M;
+}
+
+function initUsers(){
+  return[
+    {id:'admin',email:'admin@wcuoncap.vn',password:'admin123',name:'Admin',displayName:'Admin',isAdmin:true,points:0,status:'active',createdAt:new Date().toISOString()},
+    
+  ];
+}
+
+// ─── Firebase state sync ───
+// S is always the in-memory state; Firebase is source of truth for multi-user data
+function loadState(){
+  try{
+    return{
+      users:JSON.parse(localStorage.getItem(SK.u)||'null')||initUsers(),
+      predictions:JSON.parse(localStorage.getItem(SK.p)||'{}'),
+      matches:JSON.parse(localStorage.getItem(SK.m)||'null')||genMatches(),
+      session:JSON.parse(localStorage.getItem(SK.s)||'null'),
+      stars:JSON.parse(localStorage.getItem(SK.st)||'{}'),
+      starUsed:JSON.parse(localStorage.getItem(SK.su)||'{}'),
+    };
+  }catch(e){return{users:initUsers(),predictions:{},matches:genMatches(),session:null,stars:{},starUsed:{}};}
+}
+function saveLocal(){
+  try{
+    localStorage.setItem(SK.u,JSON.stringify(S.users));
+    localStorage.setItem(SK.p,JSON.stringify(S.predictions));
+    localStorage.setItem(SK.m,JSON.stringify(S.matches));
+    localStorage.setItem(SK.s,JSON.stringify(S.session));
+    localStorage.setItem(SK.st,JSON.stringify(S.stars));
+    localStorage.setItem(SK.su,JSON.stringify(S.starUsed));
+  }catch(e){}
+}
+// Save to Firebase (non-blocking)
+function fbSave(path, data){
+  if(!window._fb)return;
+  const {db,ref,set}=window._fb;
+  set(ref(db,path),data).catch(e=>console.warn('FB write err:',e));
+}
+function fbSaveAll(){
+  if(!window._fb)return;
+  const {db,ref,update}=window._fb;
+  // Save users (excluding admin password for safety but keep full obj for this internal app)
+  const usersObj={};
+  S.users.forEach(u=>{ usersObj[u.id]=u; });
+  update(ref(db),{
+    'users': usersObj,
+    'predictions': S.predictions,
+    'matches': S.matches,
+    'stars': S.stars,
+    'starUsed': S.starUsed,
+  }).catch(e=>console.warn('FB saveAll err:',e));
+}
+function save(){
+  saveLocal();
+  fbSaveAll();
+}
+// Sanitize matches: normalize score1/score2 to null if undefined/missing
+function sanitizeMatches(arr){
+  if(!Array.isArray(arr))return arr;
+  return arr.map(m=>({
+    ...m,
+    score1:(m.score1===undefined||m.score1==='')?null:m.score1,
+    score2:(m.score2===undefined||m.score2==='')?null:m.score2,
+    handicap1:m.handicap1||0,
+    handicap2:m.handicap2||0,
+    penWinner:m.penWinner||null,
+  }));
+}
+// Load shared data from Firebase and merge into S
+function fbLoadShared(cb){
+  if(!window._fb){cb&&cb();return;}
+  const {db,ref,get}=window._fb;
+  get(ref(db,'/')).then(snap=>{
+    if(snap.exists()){
+      const d=snap.val();
+      if(d.users){
+        const fbUsers=Object.values(d.users);
+        const adminLocal=S.users.find(u=>u.isAdmin);
+        const fbAdm=fbUsers.find(u=>u.isAdmin)||adminLocal;
+        S.users=[fbAdm,...fbUsers.filter(u=>!u.isAdmin)];
+      }
+      if(d.predictions) S.predictions=d.predictions;
+      if(d.matches){
+        const raw=Array.isArray(d.matches)?d.matches:Object.values(d.matches).sort((a,b)=>a.id-b.id);
+        S.matches=sanitizeMatches(raw);
+      }
+      if(d.stars) S.stars=d.stars;
+      if(d.starUsed) S.starUsed=d.starUsed;
+      saveLocal();
+    }
+    cb&&cb();
+  }).catch(e=>{console.warn('FB load err:',e);cb&&cb();});
+}
+// Subscribe to real-time leaderboard/predictions updates
+// NOTE: We intentionally do NOT subscribe to /matches in real-time to prevent
+// overwriting admin-entered scores. Matches are only loaded once at init.
+let _fbIgnoreMatchUpdate=false; // guard flag for admin saves
+function fbSubscribeLB(){
+  if(!window._fb)return;
+  const {db,ref,onValue}=window._fb;
+  onValue(ref(db,'/users'),snap=>{
+    if(!snap.exists())return;
+    const fbUsers=Object.values(snap.val());
+    const adminLocal=S.users.find(u=>u.isAdmin);
+    S.users=[adminLocal,...fbUsers.filter(u=>!u.isAdmin)];
+    saveLocal();
+    if(page==='leaderboard')render();
+  });
+  onValue(ref(db,'/predictions'),snap=>{
+    if(!snap.exists())return;
+    S.predictions=snap.val();
+    saveLocal();
+    if(page==='leaderboard'||page==='matches')render();
+  });
+  // Subscribe to matches but ONLY update if current user is NOT admin
+  // This prevents race condition where Firebase overwrites admin-entered scores
+  onValue(ref(db,'/matches'),snap=>{
+    if(!snap.exists())return;
+    if(_fbIgnoreMatchUpdate)return; // Admin just saved, skip this echo
+    const cu=S.users.find(x=>x.id===S.session);
+    if(cu&&cu.isAdmin)return; // Never overwrite matches while admin is active
+    const fbMatches=snap.val();
+    const raw=Array.isArray(fbMatches)?fbMatches:Object.values(fbMatches).sort((a,b)=>a.id-b.id);
+    S.matches=sanitizeMatches(raw);
+    saveLocal();
+  });
+}
+
+let S=loadState();
+let page='matches',filt='all',grp='all',sfilt='all',admfilt='all',am='login';
+let _fbInitDone=false;
+
+function initFB(){
+  if(_fbInitDone)return;
+  _fbInitDone=true;
+  fbLoadShared(()=>{
+    fbSubscribeLB();
+    render();
+  });
+}
+// Wait for Firebase module to load
+if(window._fbReady){initFB();}
+else{window.addEventListener('fb-ready',initFB,{once:true});}
+
+function toast(msg,type='info'){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.className='toast show '+type;
+  setTimeout(()=>el.className='toast '+type,3200);
+}
+function getStatus(ds){
+  const d=(new Date()-new Date(ds))/60000;
+  return d<0?'upcoming':d<120?'live':'finished';
+}
+function getResult(m){
+  const s1=m.score1,s2=m.score2;
+  if(s1===null||s1===undefined||s2===null||s2===undefined)return null;
+  const a=Number(s1)+(m.handicap1||0),b=Number(s2)+(m.handicap2||0);
+  return a>b?'win':a===b?'draw':'loss';
+}
+function calcPts(uid){
+  let t=0;
+  const pr=S.predictions[uid]||{};
+  const used=S.starUsed[uid]||{};
+  // Cost of all purchased stars: -30 each
+  const starCost=(S.stars[uid]||0);
+  t+=starCost*(-30);
+  S.matches.forEach(m=>{
+    const res=getResult(m);if(!res)return;
+    const p=pr[m.id];if(!p)return;
+    const rnd=m.round||'g';
+    if(used[m.id]){
+      // Star used: đúng +50, sai +0 (no penalty)
+      if(p.choice===res)t+=50;
+    } else {
+      // Normal: đúng = +PTS_OK[round], sai = PEN[round]
+      if(p.choice===res)t+=(PTS_OK[rnd]||PTS_OK.g);
+      else t+=(PEN[rnd]||PEN.g);
+    }
+  });
+  return t;
+}
+function updatePts(){S.users.forEach(u=>{if(!u.isAdmin)u.points=calcPts(u.id);});}
+const emailOk=e=>e.includes('@')&&e.includes('.')&&e.trim().length>5;
+const dispOk=n=>n.trim().length>=3&&n.trim().length<=20;
+const pwOk=p=>p.length>=6;
+const emailTaken=(e,xid)=>S.users.some(u=>u.email.toLowerCase()===e.toLowerCase()&&u.id!==xid);
+const dispTaken=(n,xid)=>S.users.some(u=>(u.displayName||u.name).toLowerCase()===n.toLowerCase()&&u.id!==xid);
+
+function render(){
+  updatePts();saveLocal(); // local only during render to avoid recursion
+  const app=document.getElementById('app');
+  if(!S.session){app.innerHTML=renderAuth();attachAuth();return;}
+  app.innerHTML=renderMain();
+}
+// Full save (local + Firebase) - called after user actions
+function saveAndSync(){
+  updatePts();save();
+}
+
+/* ── AUTH ── */
+function renderAuth(){
+  return`<div class="auth-bg-cup">🏆</div>
+  <div class="auth-wrap"><div class="auth-card">
+    <div class="auth-trophy">🏆</div>
+    <div class="auth-title">UÔN CẮP</div>
+    <div class="auth-subtitle">World Cup 2026 · 104 Trận · 48 Đội</div>
+    <div class="auth-stripe"></div>
+    <div class="auth-tabs">
+      <button class="auth-tab ${am==='login'?'active':''}" onclick="sw('login')">Đăng nhập</button>
+      <button class="auth-tab ${am==='register'?'active':''}" onclick="sw('register')">Đăng ký</button>
+    </div>
+    ${am==='login'?renderLoginF():renderRegF()}
+  </div></div>`;
+}
+function renderLoginF(){
+  return`<div class="fg"><label>Tên đăng nhập / Email <span class="req">*</span></label>
+    <div class="iw"><input type="text" id="le" placeholder="admin hoặc email của bạn" autocomplete="username"></div></div>
+  <div class="fg"><label>Mật khẩu <span class="req">*</span></label>
+    <div class="iw"><input type="password" id="lp" placeholder="Mật khẩu" autocomplete="current-password"></div></div>
+  <div id="lerr" class="auth-err"></div>
+  <button class="auth-btn login" onclick="doLogin()">🚀 Vào Uôn Cắp</button>`;
+}
+function renderRegF(){
+  return`<div class="fg"><label>Họ và tên thật <span class="req">*</span></label>
+    <div class="iw"><input type="text" id="rn" placeholder="Nguyễn Văn A" maxlength="50" oninput="lc('n')"><span class="ck" id="ckn"></span></div>
+    <div class="fhint tip" id="hn">Tên thật, dùng nội bộ</div></div>
+  <div class="fg"><label>Nickname trên BXH <span class="req">*</span></label>
+    <div class="iw"><input type="text" id="rd" placeholder="VD: TigerFC, StarPlayer..." maxlength="20" oninput="lc('d')"><span class="ck" id="ckd"></span></div>
+    <div class="fhint tip" id="hd">3–20 ký tự, hiển thị trên bảng xếp hạng</div></div>
+  <div class="fg"><label>Email <span class="req">*</span></label>
+    <div class="iw"><input type="email" id="re" placeholder="email@domain.com" oninput="lc('e')" autocomplete="username"><span class="ck" id="cke"></span></div>
+    <div class="fhint tip" id="he">Địa chỉ email hợp lệ</div></div>
+  <div class="fg"><label>Mật khẩu <span class="req">*</span></label>
+    <div class="iw"><input type="password" id="rp" placeholder="Tối thiểu 6 ký tự" oninput="lc('pw')" autocomplete="new-password"><span class="ck" id="ckpw"></span></div></div>
+  <div class="fg"><label>Xác nhận mật khẩu <span class="req">*</span></label>
+    <div class="iw"><input type="password" id="rp2" placeholder="Nhập lại mật khẩu" oninput="lc('pw2')" autocomplete="new-password"><span class="ck" id="ckpw2"></span></div></div>
+  <div id="rerr" class="auth-err"></div><div id="rsuc" class="auth-suc"></div>
+  <button class="auth-btn reg" id="rsub" onclick="doReg()">⚽ Tạo tài khoản</button>`;
+}
+function lc(f){
+  const g=id=>document.getElementById(id);
+  const sh=(id,msg,t)=>{const el=g(id);if(el){el.textContent=msg;el.className='fhint '+t;}};
+  const sc=(id,v)=>{const el=g(id);if(el)el.textContent=v===1?'✅':v===0?'❌':'';};
+  const si=(id,c)=>{const el=g(id);if(el){el.classList.remove('ok','err');if(c)el.classList.add(c);}};
+  if(f==='e'){const v=g('re')?.value||'';if(!v){sh('he','Địa chỉ email hợp lệ','tip');sc('cke','');si('re','');return;}if(!emailOk(v)){sh('he','Email không hợp lệ','err');sc('cke',0);si('re','err');return;}if(emailTaken(v)){sh('he','Email này đã được đăng ký','err');sc('cke',0);si('re','err');return;}sh('he','Email hợp lệ','ok');sc('cke',1);si('re','ok');}
+  if(f==='d'){const v=g('rd')?.value||'';if(!v){sh('hd','3–20 ký tự, hiển thị trên bảng xếp hạng','tip');sc('ckd','');si('rd','');return;}if(!dispOk(v)){sh('hd','Nickname 3–20 ký tự','err');sc('ckd',0);si('rd','err');return;}if(dispTaken(v)){sh('hd','Nickname đã có người dùng','err');sc('ckd',0);si('rd','err');return;}sh('hd',`"${v.trim()}" có thể dùng`,'ok');sc('ckd',1);si('rd','ok');}
+  if(f==='pw'){const v=g('rp')?.value||'';if(pwOk(v)){sc('ckpw',1);si('rp','ok');}else if(v){sc('ckpw',0);si('rp','err');}lc('pw2');}
+  if(f==='pw2'){const p1=g('rp')?.value||'',p2=g('rp2')?.value||'';if(!p2){sc('ckpw2','');si('rp2','');return;}if(p1===p2){sc('ckpw2',1);si('rp2','ok');}else{sc('ckpw2',0);si('rp2','err');}}
+  if(f==='n'){const v=g('rn')?.value||'';sh('hn',v.trim()?'Tên: '+v.trim():'Tên thật, dùng nội bộ',v.trim()?'ok':'tip');if(v.trim())sc('ckn',1);else sc('ckn','');}
+}
+function sw(m){am=m;render();}
+function doLogin(){
+  const raw=(document.getElementById('le')?.value||'').trim();
+  const pw=document.getElementById('lp')?.value||'';
+  const err=document.getElementById('lerr');
+  if(!raw||!pw){err.textContent='Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu';err.className='auth-err show';return;}
+  // Support login by username (name/displayName), email, or userId
+  const rawl=raw.toLowerCase();
+  const u=S.users.find(x=>
+    x.email.toLowerCase()===rawl||
+    x.name.toLowerCase()===rawl||
+    (x.displayName&&x.displayName.toLowerCase()===rawl)||
+    x.id===raw
+  );
+  if(!u||u.password!==pw){err.textContent='Tên đăng nhập hoặc mật khẩu không chính xác';err.className='auth-err show';return;}
+  if(u.status==='banned'){err.textContent='Tài khoản đã bị khóa. Liên hệ Admin.';err.className='auth-err show';return;}
+  S.session=u.id;page=u.isAdmin?'admin':'matches';render();
+}
+function doReg(){
+  const name=(document.getElementById('rn')?.value||'').trim();
+  const disp=(document.getElementById('rd')?.value||'').trim();
+  const email=(document.getElementById('re')?.value||'').trim().toLowerCase();
+  const pw=document.getElementById('rp')?.value||'';
+  const pw2=document.getElementById('rp2')?.value||'';
+  const err=document.getElementById('rerr'),suc=document.getElementById('rsuc');
+  err.className='auth-err';suc.className='auth-suc';
+  if(!name||!disp||!email||!pw||!pw2){err.textContent='Vui lòng điền đầy đủ tất cả các trường';err.className='auth-err show';return;}
+  if(!emailOk(email)){err.textContent='Email không hợp lệ';err.className='auth-err show';return;}
+  if(emailTaken(email)){err.textContent='Email này đã được đăng ký trong hệ thống';err.className='auth-err show';return;}
+  if(!dispOk(disp)){err.textContent='Nickname phải từ 3 đến 20 ký tự';err.className='auth-err show';return;}
+  if(dispTaken(disp)){err.textContent='Nickname này đã có người sử dụng';err.className='auth-err show';return;}
+  if(!pwOk(pw)){err.textContent='Mật khẩu cần ít nhất 6 ký tự';err.className='auth-err show';return;}
+  if(pw!==pw2){err.textContent='Mật khẩu xác nhận không khớp';err.className='auth-err show';return;}
+  const uid='u'+Date.now();
+  const newUser={id:uid,email,password:pw,name,displayName:disp,isAdmin:false,points:0,status:'active',createdAt:new Date().toISOString()};
+  S.users.push(newUser);
+  // Push new user directly to Firebase
+  if(window._fb){
+    const {db,ref,set}=window._fb;
+    set(ref(db,'users/'+uid), newUser).catch(e=>console.warn('FB reg err:',e));
+  }
+  saveLocal();
+  suc.textContent=`Tạo tài khoản thành công! Chào mừng ${disp} tham gia Uôn Cắp WC2026! 🏆`;suc.className='auth-suc show';
+  document.getElementById('rsub').disabled=true;
+  setTimeout(()=>{S.session=uid;page='matches';render();},1600);
+}
+
+/* ── MAIN ── */
+function renderMain(){
+  const u=S.users.find(x=>x.id===S.session);
+  const navs=u.isAdmin?
+    [{k:'matches',l:'⚽ Lịch đấu'},{k:'leaderboard',l:'🏆 Bảng XH'},{k:'profile',l:'👤 Cá nhân'},{k:'admin',l:'⚙️ Admin'}]:
+    [{k:'matches',l:'⚽ Lịch đấu'},{k:'leaderboard',l:'🏆 Bảng XH'},{k:'profile',l:'👤 Cá nhân'},{k:'shop',l:'⭐ Shop'}];
+  const nav=navs.map(n=>`<button class="nav-btn ${page===n.k?'active':''}" onclick="gp('${n.k}')">${n.l}</button>`).join('');
+  const dn=u.displayName||u.name;
+  let content='';
+  if(page==='matches')content=renderMatches(u);
+  else if(page==='leaderboard')content=renderLB(u);
+  else if(page==='profile')content=renderProfile(u);
+  else if(page==='admin'&&u.isAdmin)content=renderAdmin();
+  else if(page==='shop')content=renderShop(u);
+  return`<div class="hdr">
+    <div class="logo">
+      <span class="logo-cup">🏆</span>
+      <div><div class="logo-text">UÔN CẮP</div><div class="logo-sub">WC2026 · 104 Trận</div></div>
+    </div>
+    <div class="nav">${nav}</div>
+    <div class="hdr-right">${!u.isAdmin?`<span class="pts-chip">${u.points} điểm</span>`:''}<span class="user-lbl">${dn}</span><button class="logout-btn" onclick="logout()">Thoát</button></div>
+  </div>
+  <div class="main">${content}</div>`;
+}
+
+/* ── MATCHES ── */
+function renderMatches(u){
+  const GS=['all','A','B','C','D','E','F','G','H','I','J','K','L'];
+  const gt=GS.map(g=>`<button class="ftab ${grp===g?'active':''}" onclick="sg('${g}')">${g==='all'?'Tất cả':'Bảng '+g}</button>`).join('');
+  const RS=['all','g','r32','r16','qf','sf','tp','f'];
+  const RL={all:'Tất cả',g:'Vòng Bảng',r32:'Vòng 32',r16:'Vòng 16',qf:'Tứ Kết',sf:'Bán Kết',tp:'Hạng Ba',f:'Chung Kết'};
+  const rt=RS.map(r=>`<button class="ftab ${filt===r?'active':''}" onclick="sf2('${r}')">${RL[r]}</button>`).join('');
+
+  // Status + prediction filter bar
+  const preds=S.predictions[u.id]||{};
+  const SFL=[
+    {k:'all',l:'Tất cả'},
+    {k:'upcoming',l:'⏳ Sắp diễn ra'},
+    {k:'live',l:'🔴 Đang diễn ra'},
+    {k:'finished',l:'✅ Đã diễn ra'},
+    ...(!u.isAdmin?[
+      {k:'predicted',l:'📌 Đã dự đoán'},
+      {k:'unpredicted',l:'❓ Chờ dự đoán'},
+    ]:[]),
+  ];
+  const st_bar=SFL.map(s=>`<button class="ftab ${sfilt===s.k?'active stab-'+s.k:''}" onclick="ssf('${s.k}')">${s.l}</button>`).join('');
+
+  // Count for badge hints
+  const counts={};
+  S.matches.forEach(m=>{
+    const st=getStatus(m.date);
+    counts[st]=(counts[st]||0)+1;
+    if(!u.isAdmin){
+      if(preds[m.id])counts.predicted=(counts.predicted||0)+1;
+      else if(st==='upcoming')counts.unpredicted=(counts.unpredicted||0)+1;
+    }
+  });
+
+  let filtered=S.matches.filter(m=>{
+    if(filt!=='all'&&m.round!==filt)return false;
+    if(grp!=='all'&&m.group!==grp)return false;
+    // Status/prediction filter
+    if(sfilt!=='all'){
+      const st=getStatus(m.date);
+      if(sfilt==='upcoming'&&st!=='upcoming')return false;
+      if(sfilt==='live'&&st!=='live')return false;
+      if(sfilt==='finished'&&st!=='finished')return false;
+      if(sfilt==='predicted'&&!preds[m.id])return false;
+      if(sfilt==='unpredicted'&&(preds[m.id]||st!=='upcoming'))return false;
+    }
+    return true;
+  });
+  const byRnd={};
+  filtered.forEach(m=>{if(!byRnd[m.round])byRnd[m.round]=[];byRnd[m.round].push(m);});
+  let html='';
+  RORD.forEach(rnd=>{
+    const list=byRnd[rnd];if(!list||!list.length)return;
+    if(filt==='all'&&grp==='all'&&sfilt==='all')html+=`<div class="rnd-hdr">${RICO[rnd]} ${RND[rnd]}</div>`;
+    list.forEach(m=>{
+      const st=getStatus(m.date);
+      const res=getResult(m);
+      const pred=preds[m.id];
+      const hasStar=(S.starUsed[u.id]||{})[m.id];
+      const canPred=st==='upcoming'&&!u.isAdmin;
+      const d=new Date(m.date);
+      const dStr=d.toLocaleDateString('vi-VN',{weekday:'short',day:'2-digit',month:'2-digit'})+' · '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+      const stTxt={upcoming:'Sắp diễn ra',live:'🔴 Đang diễn ra',finished:'Đã kết thúc'}[st];
+      const bCls=type=>{
+        let c=`pb ${type}-b`;
+        if(pred&&pred.choice===type){if(res)c+=pred.choice===res?' correct':' wrong';else c+=' sel';}
+        return c;
+      };
+      // Build handicap display for match-mid
+      const hasHC=m.handicap1!==0||m.handicap2!==0;
+      // Determine who gives handicap: the one with positive HC gives to the other
+      // hc1>0 means team1 receives extra goals; hc1<0 means team1 gives
+      // Convention: negative = gives (stronger team), positive = receives
+      let hcMid='';
+      if(hasHC){
+        // Figure out the handicap narrative clearly
+        // e.g. hc1=-1, hc2=0 → team1 chấp team2 1 trái
+        // e.g. hc1=0.5, hc2=0 → team2 chấp team1 0.5 trái (team2 là kèo trên)
+        const h1=m.handicap1, h2=m.handicap2;
+        const fmtHC=v=>{
+          if(v===0)return'0';
+          const abs=Math.abs(v);
+          // Format: 0.25→1/4, 0.5→1/2, 0.75→3/4, 1.25→1 1/4, 1.5→1 1/2
+          const frac={0.25:'¼',0.5:'½',0.75:'¾',1.25:'1¼',1.5:'1½',1.75:'1¾',2.5:'2½'};
+          return frac[abs]||String(abs);
+        };
+        // Diff: net handicap from team1 perspective = h1 - h2
+        // If h1 < h2: team1 is giving (kèo trên), value = h2-h1
+        // If h1 > h2: team1 is receiving (kèo dưới)
+        // If h1 === h2: even
+        let giveTeam='', recTeam='', hcAmt='';
+        if(h1<h2){ giveTeam=m.team1; recTeam=m.team2; hcAmt=fmtHC(h2-h1); }
+        else if(h2<h1){ giveTeam=m.team2; recTeam=m.team1; hcAmt=fmtHC(h1-h2); }
+        // Full team name for handicap display
+        const sn1=m.team1;
+        const sn2=m.team2;
+        const adj1=res?`${m.score1+h1}`:'';
+        const adj2=res?`${m.score2+h2}`:'';
+        if(giveTeam){
+          const gn=giveTeam===m.team1?sn1:sn2;
+          const rn=recTeam===m.team1?sn1:sn2;
+          hcMid=`<div class="hc-box">
+            <div class="hc-label">TỶ LỆ CHẤP</div>
+            <div class="hc-row">
+              <span class="hc-team">${gn}</span>
+              <span class="hc-val gives">−${hcAmt}</span>
+              <span style="font-size:9px;color:var(--text4);font-weight:700">vs</span>
+              <span class="hc-val gets">+${hcAmt}</span>
+              <span class="hc-team">${rn}</span>
+            </div>
+            ${res?`<div class="hc-adj">Tỷ số điều chỉnh: ${adj1} – ${adj2}</div>`:''}
+          </div>`;
+        } else {
+          // Equal handicap (both same value, rare) — show as chấp đồng
+          hcMid=`<div class="hc-box">
+            <div class="hc-label">CHẤP ĐỒNG (${fmtHC(h1)})</div>
+          </div>`;
+        }
+      }
+      const _s1=m.score1,_s2=m.score2;
+      const score=(_s1!==null&&_s1!==undefined&&_s2!==null&&_s2!==undefined)
+        ?`<div class="score-box">${_s1} – ${_s2}</div><div class="score-lbl">Tỷ số chính thức</div>`
+        :`<div class="vs">VS</div>`;
+      const rnd=m.round||'g';
+      const base=PEN[rnd]||PEN.g;
+      const okPts=PTS_OK[rnd]||PTS_OK.g;
+      const grpTag=m.group&&!['R32','R16','QF','SF','TP','F'].includes(m.group)?`Bảng ${m.group} · `:'';
+      const usedOnThis=(S.starUsed[u.id]||{})[m.id];
+      const ptTag=res&&pred
+        ?`<span class="result-tag ${pred.choice===res?'correct':'wrong'}">${usedOnThis?(pred.choice===res?'⭐ Đúng · +50đ':'⭐ Sai · 0 điểm'):(pred.choice===res?`✓ Đúng · +0đ`:`✗ Sai · ${base}đ`)}</span>`
+        :res?`<span class="result-tag pending">⚠️ Bạn chưa đặt trận này</span>`
+        :`<span class="result-tag pending">🎯 Đúng: +0đ · Sai: ${base}đ</span>`;
+      html+=`<div class="mc">
+        <div class="mc-head">
+          <span class="mc-round">${RICO[m.round]} ${RND[m.round]}</span>
+          <span class="spill ${st}">${stTxt}</span>
+          <span class="mc-venue">📍 ${m.venue}</span>
+        </div>
+        <div class="mc-body">
+          <div class="match-teams">
+            <div class="team-side">
+              <div class="team-name ${CC[m.team1]||''}">${m.team1.toUpperCase()}</div>
+            </div>
+            <div class="match-mid">
+              <div class="match-dt">${grpTag}${dStr}</div>
+              ${score}
+              ${hcMid}
+            </div>
+            <div class="team-side">
+              <div class="team-name ${CC[m.team2]||''}">${m.team2.toUpperCase()}</div>
+            </div>
+          </div>
+          ${!u.isAdmin?`
+          <div class="pred-row">
+            <button class="${bCls('win')}" ${!canPred?'disabled':''} onclick="pred(${m.id},'win')">${m.team1} thắng</button>
+            <button class="${bCls('draw')}" ${!canPred?'disabled':''} onclick="pred(${m.id},'draw')">🤝 Hòa</button>
+            <button class="${bCls('loss')}" ${!canPred?'disabled':''} onclick="pred(${m.id},'loss')">${m.team2} thắng</button>
+          </div>
+          ${st==='upcoming'?(()=>{
+            const inv2=S.stars[u.id]||0;
+            if(hasStar)return`<div class="star-on">⭐ Ngôi Sao Hy Vọng đang áp dụng · Đúng: +50đ · Sai: không trừ thêm</div>`;
+            if(inv2>0)return`<button class="star-btn" onclick="useStar(${m.id})">⭐ Dùng Ngôi Sao Hy Vọng (còn ${inv2}) — Đúng: +50đ · Sai: không trừ thêm</button>`;
+            return`<button class="star-btn" style="opacity:.45;cursor:default" disabled>⭐ Không có thẻ — Mua trong Shop (−30đ/thẻ)</button>`;
+          })():''}
+          ${ptTag}
+          `:`<div class="info-box" style="margin-top:11px">⚙️ Admin quản lý handicap và kết quả tại trang Admin</div>`}
+        </div>
+      </div>`;
+    });
+  });
+  return`<div class="wc-banner">
+    <div>
+      <h2>🌎 World Cup 2026</h2>
+      <p>48 đội · 104 trận · Khai mạc 11/6 · Chung kết 19/7/2026</p>
+    </div>
+    <div class="wc-hosts">
+      <div class="wc-host-flags">🇺🇸🇲🇽🇨🇦</div>
+      <div class="wc-host-lbl">USA · Mexico · Canada</div>
+    </div>
+  </div>
+  <div class="info-box">⚡ Điểm phạt nếu sai: VB −10 · V32 −30 · V16 −50 · TK −60 · BK −120 · CK −200. Đoán đúng: +0đ. ⭐ Ngôi Sao: mua −30đ, đúng +50đ, sai 0đ. Chỉ đặt được trước giờ đấu (giờ VN +7).</div>
+  <div class="fbar">${st_bar}</div>
+  <div class="fbar">${gt}</div>
+  <div class="fbar">${rt}</div>
+  <div class="match-list">${html||'<div class="empty-state">Không có trận đấu phù hợp</div>'}</div>`;
+}
+
+/* ── LEADERBOARD ── */
+function renderLB(u){
+  const sorted=[...S.users].filter(x=>!x.isAdmin).sort((a,b)=>b.points-a.points);
+  const AVCOLORS=['#1E56E0','#22C55E','#EF4444','#F97316','#8B5CF6','#06B6D4','#F59E0B','#EC4899'];
+  const rows=sorted.map((p,i)=>{
+    const rnk=i===0?'r1':i===1?'r2':i===2?'r3':'';
+    const rnkTxt=i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1);
+    const pr=S.predictions[p.id]||{};
+    const cor=Object.values(pr).filter(x=>{const m=S.matches.find(y=>y.id===x.matchId);return m&&getResult(m)===x.choice;}).length;
+    const tot=Object.keys(pr).length;
+    const dn=p.displayName||p.name;
+    const col=AVCOLORS[i%AVCOLORS.length];
+    return`<div class="lb-card ${p.id===u.id?'me':''} ${i===0?'top1':''}">
+      <div class="lb-rank ${rnk}">${rnkTxt}</div>
+      <div class="lb-av" style="background:${col}22;color:${col};border:2px solid ${col}44">${dn[0].toUpperCase()}</div>
+      <div class="lb-info">
+        <div class="lb-name">${dn}${p.id===u.id?'<span class="you-tag">Bạn</span>':''}</div>
+        <div class="lb-sub">${p.name} · ${tot} dự đoán · ${cor} đúng · ${tot>0?Math.round(cor/tot*100):0}%</div>
+      </div>
+      <div class="lb-pts">
+        <div class="lb-pts-n">${p.points}</div>
+        <div class="lb-pts-l">điểm</div>
+      </div>
+    </div>`;
+  }).join('');
+  return`<div class="pg-head"><div class="pg-title">Bảng xếp hạng</div><span class="badge badge-orange">Live</span></div>
+  <div class="lb-list">${rows||'<div class="empty-state">Chưa có người chơi nào</div>'}</div>`;
+}
+
+/* ── PROFILE ── */
+function renderProfile(u){
+  const pr=S.predictions[u.id]||{};
+  const stars=S.stars[u.id]||{};
+  const cor=Object.values(pr).filter(x=>{const m=S.matches.find(y=>y.id===x.matchId);return m&&getResult(m)===x.choice;}).length;
+  const tot=Object.keys(pr).length;
+  const dn=u.displayName||u.name;
+  const AV_COLORS=['#F97316','#1E56E0','#22C55E','#8B5CF6','#EC4899','#F59E0B'];
+  const avColor=AV_COLORS[u.id.charCodeAt(u.id.length-1)%AV_COLORS.length]||'#F97316';
+  const hist=S.matches.filter(m=>pr[m.id]).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,30).map(m=>{
+    const p=pr[m.id];const res=getResult(m);const hasStar=(S.starUsed[u.id]||{})[m.id];
+    const base=PEN[m.round]||PEN.g;
+    const usedHist=(S.starUsed[u.id]||{})[m.id];
+    const pts=res?(usedHist?(p.choice===res?50:0):(p.choice===res?0:base)):null;
+    const cl=p.choice==='win'?`${m.team1} thắng`:p.choice==='draw'?'Hòa':`${m.team2} thắng`;
+    return`<div class="hist-card">
+      <div style="flex-shrink:0;display:flex;align-items:center"></div>
+      <div style="flex:1;min-width:0">
+        <div class="hist-match">${m.team1} vs ${m.team2}</div>
+        <div class="hist-meta">${RND[m.round]}${hasStar?' · ⭐ Ngôi Sao':''} · ${new Date(m.date).toLocaleDateString('vi-VN')}</div>
+      </div>
+      <span class="pred-chip ${p.choice}">${cl}</span>
+      <span class="hist-pts ${pts===null?'pend':pts<0?'neg':pts>0?'pos':'zero'}">${pts===null?'Chờ':pts===0?'+0đ':pts>0?'+'+pts+'đ':pts+'đ'}</span>
+    </div>`;
+  }).join('');
+  return`<div class="prof-hero">
+    <div class="prof-av" style="background:${avColor}">${dn[0].toUpperCase()}</div>
+    <div>
+      <div class="prof-dn">${dn}</div>
+      <div class="prof-real">${u.name}</div>
+      <div class="prof-email">✉️ ${u.email}</div>
+      ${!u.isAdmin?`<div class="prof-pts">${u.points} điểm</div>`:''}
+    </div>
+  </div>
+  ${!u.isAdmin?`<div class="stat-grid">
+    <div class="stat-card"><div class="stat-v">${tot}</div><div class="stat-l">Dự đoán</div></div>
+    <div class="stat-card"><div class="stat-v">${cor}</div><div class="stat-l">Đúng</div></div>
+    <div class="stat-card"><div class="stat-v">${tot>0?Math.round(cor/tot*100):0}%</div><div class="stat-l">Chính xác</div></div>
+  </div>`:''}
+  <div class="pg-head"><div class="pg-title">Lịch sử dự đoán</div></div>
+  ${hist||'<div class="empty-state">Chưa có dự đoán nào</div>'}`;
+}
+
+/* ── SHOP ── */
+function renderShop(u){
+  const inv=S.stars[u.id]||0;
+  const usedCount=Object.values(S.starUsed[u.id]||{}).filter(Boolean).length;
+  return`<div class="pg-head"><div class="pg-title">Shop đặc biệt</div><span class="badge badge-gold">WC2026</span></div>
+  <div class="info-box" style="flex-direction:column;gap:4px">
+    <div>Bạn đang có <span class="star-count">⭐ ${inv} Ngôi Sao Hy Vọng</span> chưa dùng · Đã dùng: <strong>${usedCount}</strong> thẻ</div>
+    <div style="font-size:11px;color:var(--text4)">Mỗi thẻ trừ ngay −30 điểm · Đoán đúng cộng +50 · Đoán sai không mất thêm</div>
+  </div>
+  <div class="shop-grid">
+    <div class="shop-card">
+      <div class="shop-icon">⭐</div>
+      <div class="shop-name">Ngôi Sao Hy Vọng</div>
+      <div class="shop-desc">
+        💸 Mua thẻ: <strong style="color:#FCA5A5">−30 điểm ngay</strong><br>
+        ✅ Dự đoán <strong>đúng</strong> → cộng <strong style="color:#86EFAC">+50 điểm</strong><br>
+        ❌ Dự đoán <strong>sai</strong> → <strong>không mất thêm điểm</strong><br>
+        🔥 Tốt hơn điểm thông thường khi dự đoán khó!<br>
+        <br>Áp dụng cho 1 trận duy nhất. Phải kích hoạt trước giờ đấu.
+      </div>
+      <div class="shop-price">−30 điểm / thẻ</div>
+      <button class="shop-btn" onclick="claimStar()">⭐ Mua thẻ (−30đ)</button>
+    </div>
+    <div class="shop-card disabled">
+      <div class="shop-icon">🎯</div>
+      <div class="shop-name">Phân tích VIP</div>
+      <div class="shop-desc">Thống kê chuyên sâu và dự đoán AI cho từng trận đấu.</div>
+      <div class="shop-price dim">Sắp ra mắt</div>
+      <button class="shop-btn" disabled>Sắp ra mắt</button>
+    </div>
+    <div class="shop-card disabled">
+      <div class="shop-icon">🛡️</div>
+      <div class="shop-name">Khiên Bảo Vệ</div>
+      <div class="shop-desc">Bảo vệ khỏi bị trừ điểm cho 1 trận. Dự đoán sai vẫn không bị phạt.</div>
+      <div class="shop-price dim">Sắp ra mắt</div>
+      <button class="shop-btn" disabled>Sắp ra mắt</button>
+    </div>
+  </div>`;
+}
+
+/* ── ADMIN ── */
+function renderAdmin(){
+  const players=S.users.filter(u=>!u.isAdmin);
+  const uRows=players.map(u=>`<div class="user-row">
+    <div class="user-av">${(u.displayName||u.name)[0].toUpperCase()}</div>
+    <div style="flex:1;min-width:0">
+      <div class="user-dn">${u.displayName||u.name}</div>
+      <div class="user-email">${u.name} · ${u.email}</div>
+    </div>
+    <span class="sc ${u.status==='active'?'sc-active':'sc-banned'}">${u.status==='active'?'Hoạt động':'Bị khóa'}</span>
+    <div class="user-pts">${u.points}đ</div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap">
+      <button class="u-btn" onclick="resetPts('${u.id}')">Reset điểm</button>
+      <button class="u-btn danger" onclick="ban('${u.id}')">${u.status==='banned'?'Mở khóa':'Khóa'}</button>
+      <button class="u-btn delete" onclick="deleteUser('${u.id}','${(u.displayName||u.name).replace(/'/g,"\\'")}')">🗑️ Xóa</button>
+    </div>
+  </div>`).join('');
+
+  // ── Admin match filter ──
+  const ADML=[
+    {k:'all',l:'🗂️ Tất cả'},
+    {k:'entered',l:'✅ Đã nhập KQ'},
+    {k:'pending',l:'⏳ Chưa nhập KQ'},
+    {k:'g',l:'⚽ Vòng Bảng'},
+    {k:'r32',l:'🏟️ Vòng 32'},
+    {k:'r16',l:'⚡ Vòng 16'},
+    {k:'qf',l:'🔥 Tứ Kết'},
+    {k:'sf',l:'💥 Bán Kết'},
+    {k:'tp',l:'🥉 Hạng Ba'},
+    {k:'f',l:'🏆 Chung Kết'},
+  ];
+  const admFilterBar=ADML.map(f=>`<button class="ftab ${admfilt===f.k?'active':''}" onclick="sadmf('${f.k}')">${f.l}</button>`).join('');
+
+  // ── Filter matches ──
+  let filteredMatches=S.matches.filter(m=>{
+    if(admfilt==='all') return true;
+    if(admfilt==='entered') return m.score1!==null&&m.score2!==null;
+    if(admfilt==='pending') return m.score1===null||m.score2===null;
+    return m.round===admfilt;
+  });
+
+  // Count stats
+  const total=S.matches.length;
+  const entered=S.matches.filter(m=>m.score1!==null&&m.score2!==null).length;
+  const pending=total-entered;
+
+  const bracket=getBracket();
+  const mRows=filteredMatches.map(m=>{
+    const d=new Date(m.date);
+    const ds=d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+    const res=getResult(m);
+    const rChip=res?`<span class="rc ${res==='win'?'rc-win':res==='draw'?'rc-draw':'rc-loss'}">${res==='win'?m.team1+' thắng':res==='draw'?'Hòa':m.team2+' thắng'}</span>`:'';
+    // Display bracket-resolved names for knockout matches
+    const dn1=getMatchTeam(m,1,bracket);
+    const dn2=getMatchTeam(m,2,bracket);
+    const isDone=m.score1!==null&&m.score2!==null;
+    const cardBorder=isDone?'border-left:3px solid var(--wc-green);':'border-left:3px solid var(--surface4);';
+    // Round scoring info
+    const rnd=m.round||'g';
+    const scoringInfo=`+${PTS_OK[rnd]||PTS_OK.g}đ đúng / ${PEN[rnd]||PEN.g}đ sai`;
+    return`<div class="amr" style="${cardBorder}">
+      <div style="flex:1;min-width:140px">
+        <div class="amr-name"><span class="${CC[m.team1]||''}" style="font-weight:800">${dn1}</span> vs <span class="${CC[m.team2]||''}" style="font-weight:800">${dn2}</span></div>
+        <div class="amr-meta">${ds} · ${RND[m.round]}${m.group&&!['r32','r16','qf','sf','tp','f'].includes(m.round)?' · Bảng '+m.group:''} ${rChip}</div>
+        <div style="font-size:10px;color:var(--text4);margin-top:3px">🏅 ${scoringInfo}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <div><div class="adm-lbl">HC đội 1</div><input class="ai" type="number" step="0.5" id="h1${m.id}" value="${m.handicap1}"></div>
+        <div><div class="adm-lbl">HC đội 2</div><input class="ai" type="number" step="0.5" id="h2${m.id}" value="${m.handicap2}"></div>
+        <button class="abtn abtn-save" onclick="saveHC(${m.id})">💾 HC</button>
+        <div class="sep-v"></div>
+        <div><div class="adm-lbl">Tỷ số chính thức</div>
+          <div class="score-pair">
+            <input class="ai" type="number" id="s1${m.id}" value="${m.score1!==null?m.score1:''}" placeholder="Đ1" style="width:44px">
+            <span style="color:var(--text4);font-weight:700;padding:0 3px">–</span>
+            <input class="ai" type="number" id="s2${m.id}" value="${m.score2!==null?m.score2:''}" placeholder="Đ2" style="width:44px">
+          </div>
+        </div>
+        ${m.round!=='g'?`<div><div class="adm-lbl">Pen thắng</div>
+          <select class="ai" id="pw${m.id}" style="width:90px;padding:5px 4px">
+            <option value="">N/A</option>
+            <option value="${m.team1}" ${m.penWinner===m.team1?'selected':''}>${dn1}</option>
+            <option value="${m.team2}" ${m.penWinner===m.team2?'selected':''}>${dn2}</option>
+          </select></div>`:''}
+        <button class="abtn abtn-res" onclick="saveRes(${m.id})">✅ Lưu KQ</button>
+        ${isDone?`<button class="abtn abtn-calc" onclick="calcM(${m.id})">⚡ Tính điểm</button><button class="abtn abtn-reset" onclick="resetRes(${m.id})">🔄 Xóa KQ</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+
+  return`<div class="pg-head"><div class="pg-title">Admin Panel</div><span class="badge badge-blue">Quản trị</span>
+  <button onclick="hardResetAll()" style="margin-left:auto;padding:7px 15px;background:rgba(239,68,68,.12);border:1.5px solid rgba(239,68,68,.35);border-radius:8px;cursor:pointer;font-size:12px;font-weight:800;color:#FCA5A5;transition:all .15s" onmouseover="this.style.background='rgba(239,68,68,.25)'" onmouseout="this.style.background='rgba(239,68,68,.12)'">⚠️ Hard Reset</button>
+  </div>
+  <div class="adm-section">
+    <div class="adm-stitle">👥 Người chơi (${players.length})</div>
+    ${uRows||'<div class="empty-state">Chưa có người chơi</div>'}
+  </div>
+  <div class="adm-section">
+    <div class="adm-stitle">⚽ Quản lý Kết quả & Điểm</div>
+    <div class="info-box" style="flex-direction:column;gap:6px">
+      <div>📊 <strong>Tiến độ nhập kết quả:</strong> <span style="color:var(--wc-green)">${entered} trận đã có KQ</span> · <span style="color:var(--wc-orange)">${pending} trận chờ nhập</span> / ${total} tổng trận</div>
+      <div>🏅 <strong>Hệ thống tính điểm FIFA WC2026:</strong> Vòng bảng (+${PTS_OK.g}/${PEN.g}) · Vòng 32 (+${PTS_OK.r32}/${PEN.r32}) · Vòng 16 (+${PTS_OK.r16}/${PEN.r16}) · Tứ kết (+${PTS_OK.qf}/${PEN.qf}) · Bán kết (+${PTS_OK.sf}/${PEN.sf}) · Chung kết (+${PTS_OK.f}/${PEN.f})</div>
+      <div>🔗 Bracket tự động cập nhật khi lưu kết quả. Nhấn "Tính điểm" để cộng điểm ngay sau khi lưu KQ.</div>
+    </div>
+    <div class="fbar" style="margin-bottom:12px">${admFilterBar}</div>
+    <div style="font-size:11px;color:var(--text4);margin-bottom:10px">Hiển thị ${filteredMatches.length} trận</div>
+    ${mRows||'<div class="empty-state">Không có trận nào phù hợp bộ lọc</div>'}
+  </div>`;
+}
+
+/* ── ACTIONS ── */
+function gp(p){page=p;filt='all';grp='all';sfilt='all';render();}
+function sf2(f){filt=f;grp='all';render();}
+function sg(g){grp=g;filt=g==='all'?'all':'g';render();}
+function ssf(s){sfilt=s;render();}
+function sadmf(f){admfilt=f;render();}
+function logout(){S.session=null;save();am='login';render();}
+function pred(mid,choice){
+  const u=S.users.find(x=>x.id===S.session);if(!u||u.isAdmin)return;
+  const m=S.matches.find(x=>x.id===mid);
+  if(!m||getStatus(m.date)!=='upcoming'){toast('Trận đấu đã bắt đầu, không thể đặt!','error');return;}
+  if(!S.predictions[u.id])S.predictions[u.id]={};
+  S.predictions[u.id][mid]={choice,matchId:mid,time:new Date().toISOString()};
+  const lbl=choice==='win'?m.team1+' thắng':choice==='draw'?'Hòa':m.team2+' thắng';
+  toast('✅ Đã chọn: '+lbl,'success');render();
+}
+function useStar(mid){
+  const u=S.users.find(x=>x.id===S.session);if(!u)return;
+  const m=S.matches.find(x=>x.id===mid);
+  if(!m||getStatus(m.date)!=='upcoming'){toast('Không thể dùng thẻ lúc này','error');return;}
+  const inv=S.stars[u.id]||0;
+  if(inv<=0){toast('Bạn không có Ngôi Sao Hy Vọng nào! Mua trong Shop.','error');return;}
+  if(!S.starUsed[u.id])S.starUsed[u.id]={};
+  if(S.starUsed[u.id][mid]){toast('Đã dùng thẻ cho trận này rồi','error');return;}
+  // Deduct from inventory
+  S.stars[u.id]=inv-1;
+  S.starUsed[u.id][mid]=true;
+  save();
+  toast('⭐ Ngôi Sao Hy Vọng đã được áp dụng cho trận này!','success');render();
+}
+function claimStar(){
+  const u=S.users.find(x=>x.id===S.session);if(!u)return;
+  // Purchase a star: cost -30 pts (tracked via stars count)
+  const inv=S.stars[u.id]||0;
+  // Check if user has at least 30 pts net (after existing costs) — optional guard
+  S.stars[u.id]=inv+1;
+  save();
+  toast('⭐ Đã mua Ngôi Sao Hy Vọng! −30 điểm đã được trừ. Vào Lịch đấu để dùng.','success');
+  render();
+}
+function saveHC(id){
+  const m=S.matches.find(x=>x.id===id);if(!m)return;
+  const v1=parseFloat(document.getElementById('h1'+id)?.value)||0;
+  const v2=parseFloat(document.getElementById('h2'+id)?.value)||0;
+  m.handicap1=v1;m.handicap2=v2;
+  _fbIgnoreMatchUpdate=true;
+  setTimeout(()=>{_fbIgnoreMatchUpdate=false;},3000);
+  save();
+  toast(`💾 Lưu HC: ${m.team1} ${v1>=0?'+':''}${v1} | ${m.team2} ${v2>=0?'+':''}${v2}`,'success');render();
+}
+function saveRes(id){
+  const m=S.matches.find(x=>x.id===id);if(!m)return;
+  const s1=parseInt(document.getElementById('s1'+id)?.value);
+  const s2=parseInt(document.getElementById('s2'+id)?.value);
+  if(isNaN(s1)||isNaN(s2)){toast('Vui lòng nhập tỷ số hợp lệ','error');return;}
+  m.score1=s1;m.score2=s2;m.status='finished';
+  // Save penalty winner if knockout draw
+  const pwEl=document.getElementById('pw'+id);
+  if(pwEl) m.penWinner=pwEl.value||null;
+  // Auto-update knockout bracket display names
+  applyBracketToMatches();
+  // Guard: ignore the next Firebase echo to avoid overwriting what we just saved
+  _fbIgnoreMatchUpdate=true;
+  setTimeout(()=>{_fbIgnoreMatchUpdate=false;},3000);
+  save();
+  updatePts();
+  // Update all user points after result
+  S.users.forEach(u=>{if(!u.isAdmin)u.points=calcPts(u.id);});
+  saveLocal();
+  toast(`✅ ${m.team1} ${s1}–${s2} ${m.team2} · Bracket & điểm đã cập nhật!`,'success');render();
+}
+// Write resolved bracket names into actual match records for later rounds
+function applyBracketToMatches(){
+  const bracket=resolveKnockout();
+  Object.entries(bracket).forEach(([id,names])=>{
+    const mid=parseInt(id);
+    const m=S.matches.find(x=>x.id===mid);
+    if(!m)return;
+    // Only update if the match hasn't been played yet (no score)
+    if(m.score1===null){
+      m.team1=names.team1;
+      m.team2=names.team2;
+    }
+  });
+}
+function calcM(id){
+  updatePts();
+  S.users.forEach(u=>{if(!u.isAdmin)u.points=calcPts(u.id);});
+  save();
+  toast('⚡ Đã tính điểm cho tất cả người chơi!','success');render();
+}
+function resetRes(id){
+  const m=S.matches.find(x=>x.id===id);if(!m)return;
+  const overlay=document.createElement('div');
+  overlay.className='modal-overlay';
+  overlay.id='rst-modal';
+  const scoreStr=m.score1!==null?m.score1+' – '+m.score2:'(chưa có)';
+  overlay.innerHTML='<div class="modal-box" style="border-color:rgba(249,115,22,.4)">'
+    +'<div class="modal-icon">🔄</div>'
+    +'<div class="modal-title" style="color:var(--wc-orange)">Xóa kết quả trận đấu</div>'
+    +'<div class="modal-msg">Bạn muốn xóa tỷ số của trận<br><strong>'+m.team1+' vs '+m.team2+'</strong>?<br><br>'
+    +'Tỷ số hiện tại: <strong>'+scoreStr+'</strong><br><br>'
+    +'Điểm tất cả người chơi sẽ được <strong>tính lại tự động</strong> sau khi xóa.</div>'
+    +'<div class="modal-btns">'
+    +'<button class="modal-btn cancel" onclick="closeRstModal()">Hủy</button>'
+    +'<button class="modal-btn confirm" style="background:linear-gradient(135deg,var(--wc-orange2),var(--wc-orange));box-shadow:0 4px 14px rgba(249,115,22,.4)" onclick="confirmResetRes('+id+')">🔄 Xóa kết quả</button>'
+    +'</div></div>';
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closeRstModal();});
+}
+function closeRstModal(){
+  const el=document.getElementById('rst-modal');
+  if(el)el.remove();
+}
+function confirmResetRes(id){
+  closeRstModal();
+  const m=S.matches.find(x=>x.id===id);if(!m)return;
+  m.score1=null;m.score2=null;m.status='upcoming';m.penWinner=null;
+  _fbIgnoreMatchUpdate=true;
+  setTimeout(()=>{_fbIgnoreMatchUpdate=false;},3000);
+  updatePts();
+  S.users.forEach(u=>{if(!u.isAdmin)u.points=calcPts(u.id);});
+  save();
+  toast(`🔄 Đã xóa kết quả trận ${m.team1} vs ${m.team2} · Điểm đã tính lại!`,'info');render();
+}
+function resetRes(id){
+  const m=S.matches.find(x=>x.id===id);if(!m)return;
+  const name=`${m.team1} vs ${m.team2}`;
+  const overlay=document.createElement('div');
+  overlay.className='modal-overlay';
+  overlay.id='reset-modal';
+  overlay.innerHTML=`<div class="modal-box">
+    <div class="modal-icon">🔄</div>
+    <div class="modal-title">Xác nhận xóa kết quả</div>
+    <div class="modal-msg">Bạn có chắc muốn xóa kết quả trận<br><strong>${name}</strong>?<br><br>Điểm của tất cả người chơi cho trận này sẽ bị <strong style="color:#FCA5A5">tính lại</strong>.</div>
+    <div class="modal-btns">
+      <button class="modal-btn cancel" onclick="closeResetModal()">Hủy</button>
+      <button class="modal-btn confirm" style="background:var(--wc-orange2)" onclick="confirmResetRes(${id})">🔄 Xóa KQ</button>
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closeResetModal();});
+}
+function closeResetModal(){
+  const el=document.getElementById('reset-modal');
+  if(el)el.remove();
+}
+function confirmResetRes(id){
+  closeResetModal();
+  const m=S.matches.find(x=>x.id===id);if(!m)return;
+  m.score1=null;m.score2=null;m.status='upcoming';m.penWinner=null;
+  applyBracketToMatches();
+  _fbIgnoreMatchUpdate=true;
+  setTimeout(()=>{_fbIgnoreMatchUpdate=false;},3000);
+  updatePts();
+  S.users.forEach(u=>{if(!u.isAdmin)u.points=calcPts(u.id);});
+  save();
+  toast(`🔄 Đã xóa kết quả trận ${m.team1} vs ${m.team2}`,'info');render();
+}
+function resetPts(uid){const u=S.users.find(x=>x.id===uid);if(u){u.points=0;S.predictions[uid]={};save();toast('🔄 Đã reset điểm','info');render();}}
+function hardResetAll(){
+  const overlay=document.createElement('div');
+  overlay.className='modal-overlay';
+  overlay.id='hr-modal';
+  overlay.innerHTML=`<div class="modal-box" style="border-color:rgba(239,68,68,.6);max-width:400px">
+    <div class="modal-icon">⚠️</div>
+    <div class="modal-title" style="color:var(--wc-red);font-size:22px">XÓA TOÀN BỘ DỮ LIỆU</div>
+    <div class="modal-msg">Thao tác này sẽ xóa:<br>
+      <strong>• Tất cả tỷ số các trận đấu</strong><br>
+      <strong>• Toàn bộ người chơi (trừ Admin)</strong><br>
+      <strong>• Mọi dự đoán & điểm số</strong><br><br>
+      Dữ liệu sẽ được <strong style="color:#FCA5A5">xóa vĩnh viễn</strong> khỏi server.<br>
+      Gõ <code style="background:var(--surface4);padding:2px 8px;border-radius:4px;color:var(--wc-gold3)">RESET</code> để xác nhận:
+    </div>
+    <input type="text" id="hr-confirm-input" placeholder="Gõ RESET ở đây..." style="width:100%;padding:10px 14px;border:1.5px solid rgba(239,68,68,.4);border-radius:8px;font-size:14px;font-weight:700;color:var(--text1);background:var(--surface2);outline:none;margin-bottom:14px;text-align:center;letter-spacing:2px">
+    <div class="modal-btns">
+      <button class="modal-btn cancel" onclick="closeHrModal()">Hủy</button>
+      <button class="modal-btn confirm" id="hr-confirm-btn" disabled style="opacity:.4" onclick="confirmHardReset()">🗑️ Xóa tất cả</button>
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closeHrModal();});
+  // Enable confirm button only when user types RESET
+  setTimeout(()=>{
+    const inp=document.getElementById('hr-confirm-input');
+    const btn=document.getElementById('hr-confirm-btn');
+    if(inp&&btn){
+      inp.addEventListener('input',()=>{
+        const ok=inp.value.trim().toUpperCase()==='RESET';
+        btn.disabled=!ok;
+        btn.style.opacity=ok?'1':'0.4';
+      });
+      inp.focus();
+    }
+  },100);
+}
+function closeHrModal(){
+  const el=document.getElementById('hr-modal');if(el)el.remove();
+}
+function confirmHardReset(){
+  closeHrModal();
+  // 1. Reset matches (clear all scores)
+  S.matches=genMatches();
+  // 2. Reset users to admin only
+  S.users=initUsers();
+  // 3. Clear all predictions, stars, session
+  S.predictions={};
+  S.stars={};
+  S.starUsed={};
+  S.session=null;
+  // 4. Clear localStorage
+  Object.values(SK).forEach(k=>{ try{localStorage.removeItem(k);}catch(e){} });
+  // 5. Nuke Firebase
+  if(window._fb){
+    const {db,ref,set}=window._fb;
+    set(ref(db,'/'),{
+      users:{admin:initUsers()[0]},
+      predictions:{},
+      matches:S.matches,
+      stars:{},
+      starUsed:{}
+    }).catch(e=>console.warn('FB hard reset err:',e));
+  }
+  // 6. Reload page fresh
+  toast('✅ Đã xóa toàn bộ dữ liệu. Đang tải lại...','success');
+  setTimeout(()=>window.location.reload(),1200);
+}
+function ban(uid){
+  const u=S.users.find(x=>x.id===uid);if(!u)return;
+  u.status=u.status==='banned'?'active':'banned';
+  if(S.session===uid&&u.status==='banned')S.session=null;
+  save();toast(u.status==='banned'?'🔒 Đã khóa tài khoản':'🔓 Đã mở khóa tài khoản','info');render();
+}
+function deleteUser(uid,displayName){
+  // Show confirm modal
+  const overlay=document.createElement('div');
+  overlay.className='modal-overlay';
+  overlay.id='del-modal';
+  overlay.innerHTML=`<div class="modal-box">
+    <div class="modal-icon">🗑️</div>
+    <div class="modal-title">Xác nhận xóa</div>
+    <div class="modal-msg">Bạn có chắc muốn xóa người chơi<br><strong>${displayName}</strong> không?<br><br>Thao tác này sẽ <strong style="color:#FCA5A5">xóa vĩnh viễn</strong> tài khoản và toàn bộ dự đoán của người chơi này.</div>
+    <div class="modal-btns">
+      <button class="modal-btn cancel" onclick="closeDelModal()">Hủy</button>
+      <button class="modal-btn confirm" onclick="confirmDelete('${uid}','${displayName.replace(/'/g,"\\'")}')">🗑️ Xóa ngay</button>
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closeDelModal();});
+}
+function closeDelModal(){
+  const el=document.getElementById('del-modal');
+  if(el)el.remove();
+}
+function confirmDelete(uid,displayName){
+  closeDelModal();
+  // Remove from in-memory state
+  S.users=S.users.filter(x=>x.id!==uid);
+  delete S.predictions[uid];
+  delete S.stars[uid];
+  delete S.starUsed[uid];
+  // Remove from Firebase
+  if(window._fb){
+    const {db,ref,set}=window._fb;
+    set(ref(db,'users/'+uid),null).catch(e=>console.warn('FB del user err:',e));
+    set(ref(db,'predictions/'+uid),null).catch(e=>console.warn('FB del preds err:',e));
+    set(ref(db,'stars/'+uid),null).catch(e=>console.warn('FB del stars err:',e));
+    set(ref(db,'starUsed/'+uid),null).catch(e=>console.warn('FB del starUsed err:',e));
+  }
+  saveLocal();
+  toast(`🗑️ Đã xóa người chơi "${displayName}"`, 'error');
+  render();
+}
+function attachAuth(){
+  document.querySelectorAll('input').forEach(el=>{
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'){if(am==='login')doLogin();else doReg();}});
+  });
+}
+render();
+</script>
+</html>
