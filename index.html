@@ -9,94 +9,94 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   /* WC2026 Official Palette */
-  --wc-navy:#0C1A35;
-  --wc-navy2:#142244;
-  --wc-navy3:#1A2D55;
-  --wc-blue:#1E56E0;
-  --wc-blue2:#2563EB;
+  --wc-navy:#6B9FE4;
+  --wc-navy2:#7EB3FF;
+  --wc-navy3:#92C0FF;
+  --wc-blue:#6B9FE4;
+  --wc-blue2:#8AB8F5;
   --wc-orange:#F97316;
   --wc-orange2:#EA580C;
-  --wc-gold:#F59E0B;
-  --wc-gold2:#D97706;
-  --wc-gold3:#FCD34D;
-  --wc-red:#EF4444;
-  --wc-green:#22C55E;
-  --wc-green2:#16A34A;
+  --wc-gold:#F0A020;
+  --wc-gold2:#D4891A;
+  --wc-gold3:#F0A020;
+  --wc-red:#E05555;
+  --wc-green:#22A65A;
+  --wc-green2:#1A8F4C;
   --wc-white:#FFFFFF;
-  --wc-gray1:#F8FAFC;
-  --wc-gray2:#E2E8F0;
-  --wc-gray3:#94A3B8;
-  --wc-gray4:#64748B;
-  --wc-gray5:#334155;
-  --wc-gray6:#1E293B;
-  /* Surfaces */
-  --bg:#080E1D;
-  --surface1:#0F1B31;
-  --surface2:#162239;
-  --surface3:#1D2D47;
-  --surface4:#243555;
-  --border1:rgba(255,255,255,0.07);
-  --border2:rgba(255,255,255,0.12);
-  --border3:rgba(255,255,255,0.2);
-  --text1:#F1F5F9;
-  --text2:#CBD5E1;
-  --text3:#94A3B8;
-  --text4:#64748B;
+  --wc-gray1:#2A2D35;
+  --wc-gray2:#353840;
+  --wc-gray3:#7A8494;
+  --wc-gray4:#9AA0AD;
+  --wc-gray5:#C0C7D4;
+  --wc-gray6:#DDE3EE;
+  /* Surfaces — dark neutral palette */
+  --bg:#181B22;
+  --surface1:#21242D;
+  --surface2:#282C38;
+  --surface3:#303544;
+  --surface4:#3A3F52;
+  --border1:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.10);
+  --border3:rgba(255,255,255,0.18);
+  --text1:#E4EAF4;
+  --text2:#C0C9DC;
+  --text3:#8E9AB0;
+  --text4:#555E72;
 }
 
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text1);min-height:100vh;font-size:14px;line-height:1.5;overflow-x:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text1);min-height:100vh;font-size:14px;line-height:1.5;overflow-x:hidden;-webkit-text-size-adjust:100%}
 
 /* ─────────── STARFIELD BG ─────────── */
 body::before{content:'';position:fixed;inset:0;background:
-  radial-gradient(ellipse at 20% 20%,rgba(30,86,224,.15) 0%,transparent 50%),
-  radial-gradient(ellipse at 80% 80%,rgba(249,115,22,.1) 0%,transparent 50%),
-  radial-gradient(ellipse at 50% 0%,rgba(245,158,11,.08) 0%,transparent 40%);
+  radial-gradient(ellipse at 20% 20%,rgba(100,150,255,.05) 0%,transparent 50%),
+  radial-gradient(ellipse at 80% 80%,rgba(249,115,22,.04) 0%,transparent 50%),
+  radial-gradient(ellipse at 50% 0%,rgba(245,158,11,.03) 0%,transparent 40%);
   pointer-events:none;z-index:0}
 
 /* ─────────── HEADER ─────────── */
-.hdr{background:rgba(8,14,29,.95);backdrop-filter:blur(12px);padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:200;border-bottom:2px solid rgba(245,158,11,.4)}
+.hdr{background:rgba(28,32,42,.97);backdrop-filter:blur(12px);padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:200;border-bottom:2px solid rgba(245,158,11,.3);box-shadow:0 2px 12px rgba(37,99,235,.08)}
 .hdr::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--wc-blue) 0%,var(--wc-gold) 40%,var(--wc-orange) 70%,var(--wc-blue) 100%);background-size:200% 100%;animation:shimmer 4s linear infinite}
 @keyframes shimmer{0%{background-position:0% 0%}100%{background-position:200% 0%}}
 
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo-cup{font-size:28px;line-height:1;filter:drop-shadow(0 0 8px rgba(245,158,11,.6))}
-.logo-text{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:var(--wc-gold3);text-shadow:0 0 20px rgba(252,211,77,.4)}
+.logo-cup{font-size:28px;line-height:1;filter:drop-shadow(0 0 8px rgba(245,158,11,.5))}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:#8AB8F5;text-shadow:none}
 .logo-sub{font-size:9px;font-weight:700;color:var(--wc-orange);letter-spacing:1.5px;text-transform:uppercase;margin-top:-3px}
 
 .nav{display:flex;gap:3px}
-.nav-btn{background:transparent;border:1.5px solid var(--border2);color:var(--text2);padding:7px 14px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700;transition:all .2s;letter-spacing:.3px}
+.nav-btn{background:transparent;border:1.5px solid var(--border2);color:var(--text3);padding:7px 14px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700;transition:all .2s;letter-spacing:.3px}
 .nav-btn:hover{background:var(--surface3);border-color:var(--border3);color:var(--text1)}
-.nav-btn.active{background:linear-gradient(135deg,var(--wc-orange2),var(--wc-orange));border-color:var(--wc-orange);color:#fff;box-shadow:0 0 12px rgba(249,115,22,.4)}
+.nav-btn.active{background:linear-gradient(135deg,#4A7FD4,#6B9FE4);border-color:#6B9FE4;color:#fff;box-shadow:0 2px 10px rgba(100,150,255,.2)}
 
 .hdr-right{display:flex;align-items:center;gap:8px}
-.pts-chip{background:linear-gradient(135deg,var(--wc-gold2),var(--wc-gold));color:#000;padding:5px 13px;border-radius:20px;font-weight:800;font-size:13px;box-shadow:0 0 10px rgba(245,158,11,.3)}
+.pts-chip{background:linear-gradient(135deg,var(--wc-gold2),var(--wc-gold));color:#fff;padding:5px 13px;border-radius:20px;font-weight:800;font-size:13px;box-shadow:0 2px 8px rgba(245,158,11,.3)}
 .user-lbl{color:var(--text2);font-size:13px;font-weight:600}
 .logout-btn{background:var(--surface3);border:1.5px solid var(--border2);color:var(--text3);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:700;transition:all .2s}
-.logout-btn:hover{border-color:var(--wc-red);color:var(--wc-red)}
+.logout-btn:hover{border-color:var(--wc-red);color:var(--wc-red);background:rgba(239,68,68,.05)}
 
 /* ─────────── AUTH ─────────── */
 .auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;z-index:1}
-.auth-bg-cup{position:fixed;font-size:400px;opacity:.04;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;user-select:none;z-index:0;filter:sepia(1) saturate(3) hue-rotate(10deg)}
-.auth-card{background:var(--surface1);border:2px solid rgba(245,158,11,.25);border-radius:16px;padding:40px 36px;width:440px;max-width:100%;position:relative;z-index:1;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(245,158,11,.08)}
-.auth-card::before{content:'';position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,rgba(245,158,11,.05) 0%,transparent 60%);pointer-events:none}
-.auth-trophy{text-align:center;font-size:60px;margin-bottom:8px;filter:drop-shadow(0 0 16px rgba(245,158,11,.7));animation:float 3s ease-in-out infinite}
+.auth-bg-cup{position:fixed;font-size:400px;opacity:.03;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;user-select:none;z-index:0;filter:sepia(1) saturate(3) hue-rotate(10deg)}
+.auth-card{background:var(--surface1);border:2px solid rgba(255,255,255,.08);border-radius:16px;padding:40px 36px;width:440px;max-width:100%;position:relative;z-index:1;box-shadow:0 12px 40px rgba(37,99,235,.12),0 2px 8px rgba(0,0,0,.06)}
+.auth-card::before{content:'';position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,rgba(100,150,255,.04) 0%,transparent 60%);pointer-events:none}
+.auth-trophy{text-align:center;font-size:60px;margin-bottom:8px;filter:drop-shadow(0 0 14px rgba(245,158,11,.6));animation:float 3s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.auth-title{text-align:center;font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:4px;color:var(--wc-gold3);text-shadow:0 0 30px rgba(252,211,77,.5)}
+.auth-title{text-align:center;font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:4px;color:#8AB8F5}
 .auth-subtitle{text-align:center;font-size:11px;font-weight:700;color:var(--wc-orange);margin:6px 0 20px;text-transform:uppercase;letter-spacing:1.5px}
 .auth-stripe{height:3px;background:linear-gradient(90deg,var(--wc-blue) 0%,var(--wc-gold) 40%,var(--wc-orange) 70%,var(--wc-blue) 100%);border-radius:2px;margin-bottom:24px}
 .auth-tabs{display:flex;background:var(--surface2);border-radius:9px;padding:3px;gap:3px;margin-bottom:22px;border:1px solid var(--border1)}
 .auth-tab{flex:1;padding:9px;border:none;border-radius:7px;cursor:pointer;font-size:13px;font-weight:700;background:transparent;color:var(--text3);transition:all .15s}
-.auth-tab.active{background:var(--surface4);color:var(--wc-gold3);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.auth-tab.active{background:#4A7FD4;color:#fff;box-shadow:0 2px 8px rgba(100,150,255,.25)}
 
 .fg{margin-bottom:16px}
 .fg label{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--text3);margin-bottom:7px;text-transform:uppercase;letter-spacing:.6px}
 .fg label .req{color:var(--wc-orange)}
 .iw{position:relative}
-.iw input{width:100%;padding:11px 38px 11px 14px;border:1.5px solid var(--border2);border-radius:8px;font-size:14px;font-weight:500;color:var(--text1);background:var(--surface2);outline:none;transition:all .15s}
+.iw input{width:100%;padding:11px 38px 11px 14px;border:1.5px solid var(--border2);border-radius:8px;font-size:14px;font-weight:500;color:var(--text1);background:var(--surface1);outline:none;transition:all .15s}
 .iw input::placeholder{color:var(--text4);font-weight:400}
-.iw input:focus{border-color:var(--wc-blue2);background:var(--surface3);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.iw input:focus{border-color:var(--wc-blue2);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
 .iw input.ok{border-color:var(--wc-green)}
-.iw input.err{border-color:var(--wc-red);background:rgba(239,68,68,.05)}
+.iw input.err{border-color:var(--wc-red);background:rgba(239,68,68,.04)}
 .iw .ck{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}
 .fhint{font-size:11px;font-weight:500;margin-top:4px;padding-left:2px}
 .fhint.ok{color:var(--wc-green)}.fhint.err{color:var(--wc-red)}.fhint.tip{color:var(--text4)}
@@ -107,9 +107,9 @@ body::before{content:'';position:fixed;inset:0;background:
 .auth-btn.reg{background:linear-gradient(135deg,var(--wc-orange2),var(--wc-orange));color:#fff;box-shadow:0 4px 16px rgba(249,115,22,.4)}
 .auth-btn.reg:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(249,115,22,.5)}
 .auth-btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
-.auth-err{background:rgba(239,68,68,.1);border:1.5px solid rgba(239,68,68,.3);color:#FCA5A5;font-weight:600;border-radius:8px;padding:10px 14px;font-size:12px;margin-top:10px;display:none}
+.auth-err{background:rgba(200,50,50,.12);border:1.5px solid rgba(200,50,50,.3);color:#F08080;font-weight:600;border-radius:8px;padding:10px 14px;font-size:12px;margin-top:10px;display:none}
 .auth-err.show{display:block}
-.auth-suc{background:rgba(34,197,94,.1);border:1.5px solid rgba(34,197,94,.3);color:#86EFAC;font-weight:600;border-radius:8px;padding:10px 14px;font-size:12px;margin-top:10px;display:none}
+.auth-suc{background:rgba(30,160,80,.1);border:1.5px solid rgba(30,160,80,.3);color:#6EE7A0;font-weight:600;border-radius:8px;padding:10px 14px;font-size:12px;margin-top:10px;display:none}
 .auth-suc.show{display:block}
 .demo-box{background:var(--surface2);border:1px solid var(--border2);border-radius:9px;padding:13px 15px;margin-top:16px}
 .demo-ttl{font-size:10px;font-weight:700;color:var(--text4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px}
@@ -121,191 +121,236 @@ body::before{content:'';position:fixed;inset:0;background:
 .pg-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
 .pg-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--text1)}
 .badge{padding:3px 11px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
-.badge-orange{background:rgba(249,115,22,.2);color:var(--wc-orange);border:1px solid rgba(249,115,22,.3)}
-.badge-blue{background:rgba(30,86,224,.2);color:#93C5FD;border:1px solid rgba(30,86,224,.3)}
-.badge-green{background:rgba(34,197,94,.15);color:var(--wc-green);border:1px solid rgba(34,197,94,.25)}
-.badge-gold{background:rgba(245,158,11,.15);color:var(--wc-gold3);border:1px solid rgba(245,158,11,.25)}
+.badge-orange{background:rgba(249,115,22,.15);color:#FB923C;border:1px solid rgba(249,115,22,.3)}
+.badge-blue{background:rgba(100,150,255,.12);color:#8AB8F5;border:1px solid rgba(100,150,255,.25)}
+.badge-green{background:rgba(34,166,90,.12);color:#4ADE80;border:1px solid rgba(34,166,90,.3)}
+.badge-gold{background:rgba(240,160,32,.12);color:#FBB040;border:1px solid rgba(240,160,32,.3)}
+
+/* ── DROPDOWN FILTERS ── */
+.dd-bar{display:flex;gap:8px;padding:10px 16px;flex-wrap:wrap}
+.dd-sel{flex:1;min-width:130px;background:var(--surface1);border:1.5px solid var(--border2);border-radius:10px;color:var(--text1);font-size:12px;font-weight:700;padding:8px 10px;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;box-shadow:0 1px 3px rgba(37,99,235,.05)}
+.dd-sel:focus{outline:none;border-color:var(--wc-blue)}
+.dd-sel option{background:var(--surface1);color:var(--text1)}
+
+/* ── RULES PAGE ── */
+.rules-section{display:flex;flex-direction:column;gap:14px;padding-bottom:24px}
+.rules-card{background:var(--surface1);border:1px solid var(--border2);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 4px rgba(37,99,235,.05)}
+.rules-card.streak-card{border-color:rgba(249,115,22,.25);background:linear-gradient(135deg,rgba(249,115,22,.04),var(--surface1))}
+.rules-card.shield-rules-card{border-color:rgba(99,102,241,.25);background:linear-gradient(135deg,rgba(99,102,241,.04),var(--surface1))}
+.rules-icon{font-size:32px;line-height:1}
+.rules-title{font-size:16px;font-weight:900;color:var(--text1)}
+.rules-body{font-size:13px;color:var(--text2);line-height:1.7}
+.rules-table{display:flex;flex-direction:column;gap:3px;border-radius:10px;overflow:hidden}
+.rt-row{display:flex;gap:8px;padding:7px 10px;background:var(--surface2);font-size:12px;font-weight:600;color:var(--text1)}
+.rt-row.hdr{background:var(--surface3);color:var(--text3);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.rt-row.gold-row{background:rgba(245,158,11,.06)}
+.rt-row.legend-row{background:rgba(249,115,22,.06)}
+.rt-row span{flex:1}
+.rt-row .neg{color:#B91C1C;font-weight:800}
+.rt-row .pos{color:#15803D;font-weight:800}
+.rt-row .zero{color:var(--text3);font-weight:700}
+
+/* Streak milestones */
+.streak-milestones{display:flex;gap:8px}
+.sm-item{flex:1;background:rgba(249,115,22,.07);border:1.5px solid rgba(249,115,22,.2);border-radius:12px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.sm-item.gold{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.25)}
+.sm-item.legend{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.2)}
+.sm-icon{font-size:18px}
+.sm-n{font-size:11px;font-weight:700;color:var(--text3)}
+.sm-pts{font-size:16px;font-weight:900;color:#92400E}
 
 /* filter tabs */
 .fbar{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap}
 .ftab{padding:6px 13px;border-radius:20px;border:1.5px solid var(--border2);background:transparent;cursor:pointer;font-size:11px;font-weight:700;color:var(--text3);transition:all .15s;letter-spacing:.3px}
-.ftab.active{background:var(--wc-navy3);color:var(--wc-gold3);border-color:rgba(245,158,11,.4)}
+.ftab.active{background:var(--surface3);color:#1E3A6E;border-color:rgba(37,99,235,.4)}
 .ftab:hover:not(.active){border-color:var(--border3);color:var(--text1)}
 /* Status filter active colors */
-.ftab.stab-upcoming.active{background:rgba(30,86,224,.18);color:#93C5FD;border-color:rgba(30,86,224,.45)}
-.ftab.stab-live.active{background:rgba(245,158,11,.15);color:var(--wc-gold3);border-color:rgba(245,158,11,.45)}
-.ftab.stab-finished.active{background:rgba(34,197,94,.15);color:#86EFAC;border-color:rgba(34,197,94,.45)}
-.ftab.stab-predicted.active{background:rgba(139,92,246,.18);color:#C4B5FD;border-color:rgba(139,92,246,.45)}
-.ftab.stab-unpredicted.active{background:rgba(239,68,68,.13);color:#FCA5A5;border-color:rgba(239,68,68,.4)}
+.ftab.stab-upcoming.active{background:rgba(37,99,235,.1);color:#1D4ED8;border-color:rgba(37,99,235,.4)}
+.ftab.stab-live.active{background:rgba(245,158,11,.12);color:#92400E;border-color:rgba(245,158,11,.4)}
+.ftab.stab-finished.active{background:rgba(22,163,74,.1);color:#15803D;border-color:rgba(22,163,74,.4)}
+.ftab.stab-predicted.active{background:rgba(99,102,241,.1);color:#4338CA;border-color:rgba(99,102,241,.4)}
+.ftab.stab-unpredicted.active{background:rgba(239,68,68,.08);color:#B91C1C;border-color:rgba(239,68,68,.35)}
 
 /* WC Banner */
-.wc-banner{background:linear-gradient(135deg,var(--surface2) 0%,var(--surface3) 100%);border-radius:14px;padding:18px 22px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(245,158,11,.2);position:relative;overflow:hidden}
+.wc-banner{background:linear-gradient(135deg,rgba(40,50,70,.8) 0%,rgba(35,42,60,.8) 100%);border-radius:14px;padding:18px 22px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(37,99,235,.06)}
 .wc-banner::before{content:'🏆';position:absolute;right:140px;top:50%;transform:translateY(-50%);font-size:100px;opacity:.06;pointer-events:none}
-.wc-banner h2{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--wc-gold3)}
-.wc-banner p{color:var(--text3);font-size:12px;margin-top:4px;font-weight:500}
+.wc-banner h2{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:#8AB8F5}
+.wc-banner p{color:var(--text4);font-size:12px;margin-top:4px;font-weight:500}
 .wc-flags{font-size:28px;letter-spacing:6px}
 .wc-hosts{display:flex;flex-direction:column;align-items:center;gap:2px}
 .wc-host-flags{font-size:22px;letter-spacing:4px}
 .wc-host-lbl{font-size:9px;font-weight:700;color:var(--text4);text-transform:uppercase;letter-spacing:.8px}
 
 /* info box */
-.info-box{background:rgba(30,86,224,.08);border:1px solid rgba(30,86,224,.2);border-radius:9px;padding:11px 14px;font-size:12px;font-weight:600;color:#93C5FD;margin-bottom:13px;display:flex;align-items:flex-start;gap:8px;line-height:1.6}
+.info-box{background:rgba(100,150,255,.07);border:1px solid rgba(100,150,255,.15);border-radius:9px;padding:11px 14px;font-size:12px;font-weight:600;color:#8AB8F5;margin-bottom:13px;display:flex;align-items:flex-start;gap:8px;line-height:1.6}
 
 /* round header */
-.rnd-hdr{background:linear-gradient(135deg,var(--surface2),var(--surface3));border-radius:8px;padding:8px 15px;margin:16px 0 8px;font-family:'Bebas Neue',sans-serif;font-size:14px;font-weight:400;color:var(--wc-gold);letter-spacing:2px;display:flex;align-items:center;gap:8px;border:1px solid rgba(245,158,11,.15)}
+.rnd-hdr{background:var(--surface3);border-radius:8px;padding:8px 15px;margin:16px 0 8px;font-family:'Bebas Neue',sans-serif;font-size:14px;font-weight:400;color:var(--text2);letter-spacing:2px;display:flex;align-items:center;gap:8px;border:1px solid var(--border2)}
 
 /* ─────────── MATCH CARD ─────────── */
 .match-list{display:flex;flex-direction:column;gap:9px}
-.mc{background:var(--surface1);border-radius:13px;border:1px solid var(--border1);overflow:hidden;transition:all .2s}
-.mc:hover{border-color:rgba(245,158,11,.25);box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.mc{background:var(--surface1);border-radius:13px;border:1px solid var(--border1);overflow:hidden;transition:all .2s;box-shadow:0 1px 4px rgba(37,99,235,.06)}
+.mc:hover{border-color:rgba(37,99,235,.25);box-shadow:0 4px 20px rgba(37,99,235,.12)}
 .mc-head{background:var(--surface2);padding:8px 15px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border1)}
-.mc-round{color:var(--wc-gold3);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1.5px}
+.mc-round{color:var(--wc-navy2);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1.5px}
 .mc-venue{color:var(--text4);font-size:10px;display:flex;align-items:center;gap:3px;font-weight:500}
 .spill{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
-.spill.upcoming{background:rgba(30,86,224,.15);color:#93C5FD;border:1px solid rgba(30,86,224,.25)}
-.spill.live{background:rgba(245,158,11,.15);color:var(--wc-gold3);border:1px solid rgba(245,158,11,.3);animation:pulse 2s infinite}
-.spill.finished{background:rgba(34,197,94,.12);color:#86EFAC;border:1px solid rgba(34,197,94,.2)}
+.spill.upcoming{background:rgba(37,99,235,.1);color:#1D4ED8;border:1px solid rgba(37,99,235,.25)}
+.spill.live{background:rgba(245,158,11,.15);color:#B45309;border:1px solid rgba(245,158,11,.35);animation:pulse 2s infinite}
+.spill.finished{background:rgba(22,163,74,.1);color:#15803D;border:1px solid rgba(22,163,74,.25)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
 
 .mc-body{padding:15px 17px}
 .match-teams{display:flex;align-items:center;gap:10px}
 .team-side{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.team-side.t1{align-items:flex-end}
+.team-side.t2{align-items:flex-start}
+.team-row{display:flex;align-items:center;gap:5px}
 
-.team-name{font-size:12px;font-weight:900;text-align:center;letter-spacing:.6px;color:#fff!important;padding:5px 11px;border-radius:20px;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.8);white-space:nowrap}
-.match-mid{min-width:120px;width:140px;display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0}
+.team-name{font-size:12px;font-weight:900;text-align:center;letter-spacing:.6px;color:#fff!important;padding:5px 11px;border-radius:20px;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.8);white-space:nowrap;max-width:100%}
+.match-mid{min-width:90px;width:120px;display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0}
 .match-dt{font-size:10px;color:var(--text4);text-align:center;line-height:1.4;font-weight:500}
 .score-box{font-size:26px;font-weight:900;letter-spacing:4px;background:linear-gradient(135deg,var(--wc-gold3),var(--wc-gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .score-lbl{font-size:9px;color:var(--text4);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
 .vs{font-size:18px;font-weight:900;color:var(--text4)}
 /* ─── Handicap inline (inside match-mid) ─── */
-.hc-box{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%}
-.hc-row{display:flex;align-items:center;justify-content:center;gap:5px;width:100%}
-.hc-team{font-size:10px;font-weight:800;color:var(--text3);letter-spacing:.3px;max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
-.hc-val{font-size:13px;font-weight:900;padding:2px 9px;border-radius:20px;line-height:1.4;white-space:nowrap}
-.hc-val.gives{background:rgba(239,68,68,.15);color:#FCA5A5;border:1px solid rgba(239,68,68,.3)}
-.hc-val.gets{background:rgba(34,197,94,.12);color:#86EFAC;border:1px solid rgba(34,197,94,.25)}
-.hc-val.even{background:var(--surface3);color:var(--text3);border:1px solid var(--border2)}
-.hc-label{font-size:9px;font-weight:700;color:var(--text4);text-transform:uppercase;letter-spacing:.8px;margin-top:1px}
-.hc-adj{font-size:10px;font-weight:700;color:var(--wc-gold3);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:20px;padding:2px 8px;margin-top:1px}
+/* ─── Poll Bar — tall, clear, 3-color ─── */
+.poll-wrap{margin:10px 0 4px;width:100%}
+.poll-bar{display:flex;border-radius:10px;overflow:hidden;height:28px;width:100%;gap:2px;background:var(--surface3)}
+.poll-seg{height:100%;transition:width .4s;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;letter-spacing:.3px;min-width:0;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.poll-seg.win{background:linear-gradient(135deg,#2563EB,#3B82F6);border-radius:8px 0 0 8px}
+.poll-seg.draw{background:linear-gradient(135deg,#D97706,#F59E0B)}
+.poll-seg.loss{background:linear-gradient(135deg,#DC2626,#EF4444);border-radius:0 8px 8px 0}
+.poll-seg.win:last-child{border-radius:8px}.poll-seg.draw:last-child{border-radius:0 8px 8px 0}.poll-seg.draw:first-child{border-radius:8px 0 0 8px}
+.poll-labels{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--text3);gap:4px;margin-top:5px}
+.poll-lbl{display:flex;align-items:center;gap:4px}
+.poll-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.hc-inline{font-size:18px;font-weight:900;padding:2px 10px;border-radius:16px;line-height:1.4;white-space:nowrap;letter-spacing:.3px;margin-top:4px;display:inline-block}
+.hc-inline.gets{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.35)}
+.hc-inline.gives{background:rgba(239,68,68,.12);color:#FCA5A5;border:1px solid rgba(239,68,68,.25)}
+.hc-adj{font-size:10px;font-weight:700;color:var(--wc-gold3);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:20px;padding:2px 8px;margin-top:2px}
 
 /* handicap */
-.hcap{background:var(--surface2);border:1px solid rgba(30,86,224,.2);border-radius:9px;padding:9px 13px;margin-top:11px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px}
+.hcap{background:var(--surface2);border:1px solid rgba(100,150,255,.15);border-radius:9px;padding:9px 13px;margin-top:11px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px}
 .hcap-lbl{color:var(--text3);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
-.hcap-v{color:#93C5FD;font-weight:700;background:rgba(30,86,224,.12);border:1px solid rgba(30,86,224,.2);padding:3px 10px;border-radius:20px;font-size:11px}
+.hcap-v{color:#8AB8F5;font-weight:700;background:rgba(100,150,255,.12);border:1px solid rgba(100,150,255,.2);padding:3px 10px;border-radius:20px;font-size:11px}
 .hcap-sep{color:var(--text4);font-weight:700}
 .hcap-adj{color:var(--text4);font-size:11px;font-weight:600}
 
 /* predict buttons */
 .pred-row{display:flex;gap:7px;margin-top:11px}
 .pb{flex:1;padding:10px 7px;border-radius:9px;border:1.5px solid var(--border2);background:var(--surface2);cursor:pointer;font-size:11px;font-weight:700;color:var(--text2);transition:all .2s;text-align:center;display:flex;align-items:center;justify-content:center;gap:4px;line-height:1.3}
-.pb:hover:not(:disabled){background:var(--surface3);border-color:rgba(30,86,224,.4);color:var(--text1)}
-.pb.win-b.sel{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.5);color:#86EFAC}
-.pb.draw-b.sel{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.4);color:var(--wc-gold3)}
-.pb.loss-b.sel{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.4);color:#FCA5A5}
-.pb.correct{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.5);color:#86EFAC}
-.pb.wrong{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.4);color:#FCA5A5}
+.pb:hover:not(:disabled){background:var(--surface3);border-color:rgba(37,99,235,.4);color:var(--text1)}
+.pb.win-b.sel{background:rgba(37,99,235,.12);border-color:rgba(37,99,235,.5);color:#1D4ED8}
+.pb.draw-b.sel{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.5);color:#92400E}
+.pb.loss-b.sel{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.45);color:#B91C1C}
+.pb.correct{background:rgba(34,166,90,.12);border-color:rgba(34,166,90,.5);color:#4ADE80}
+.pb.wrong{background:rgba(200,50,50,.12);border-color:rgba(200,50,50,.4);color:#F07070}
 .pb:disabled{opacity:.45;cursor:default}
 
-.star-btn{width:100%;padding:9px 14px;background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.3);border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;color:var(--wc-gold3);margin-top:9px;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px}
-.star-btn:hover{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.5)}
-.star-on{background:rgba(245,158,11,.1);border:1.5px solid rgba(245,158,11,.35);border-radius:9px;padding:7px 13px;margin-top:8px;font-size:11px;font-weight:700;color:var(--wc-gold3);display:flex;align-items:center;gap:7px}
+.star-btn{width:100%;padding:9px 14px;background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.35);border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;color:#92400E;margin-top:9px;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px}
+.star-btn:hover{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.55)}
+.star-on{background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.3);border-radius:9px;padding:7px 13px;margin-top:8px;font-size:11px;font-weight:700;color:#92400E;display:flex;align-items:center;gap:7px}
+.shield-btn{width:100%;padding:9px 14px;background:rgba(99,102,241,.07);border:1.5px solid rgba(99,102,241,.25);border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;color:#4338CA;margin-top:6px;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px}
+.shield-btn:hover{background:rgba(99,102,241,.14);border-color:rgba(99,102,241,.45)}
+.shield-on{background:rgba(99,102,241,.07);border:1.5px solid rgba(99,102,241,.25);border-radius:9px;padding:7px 13px;margin-top:6px;font-size:11px;font-weight:700;color:#4338CA;display:flex;align-items:center;gap:7px}
 
 .result-tag{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;margin-top:9px;border:1px solid}
-.result-tag.correct{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3);color:#86EFAC}
-.result-tag.wrong{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#FCA5A5}
+.result-tag.correct{background:rgba(34,166,90,.12);border-color:rgba(34,166,90,.3);color:#4ADE80}
+.result-tag.wrong{background:rgba(200,50,50,.12);border-color:rgba(200,50,50,.3);color:#F07070}
 .result-tag.pending{background:var(--surface2);border-color:var(--border1);color:var(--text4)}
 
 /* ─────────── LEADERBOARD ─────────── */
 .lb-list{display:flex;flex-direction:column;gap:8px}
-.lb-card{background:var(--surface1);border-radius:13px;border:1px solid var(--border1);padding:13px 17px;display:flex;align-items:center;gap:13px;transition:all .2s;cursor:default}
+.lb-card{background:var(--surface1);border-radius:13px;border:1px solid var(--border1);padding:13px 17px;display:flex;align-items:center;gap:13px;transition:all .2s;cursor:default;box-shadow:0 1px 3px rgba(37,99,235,.05)}
 .lb-card:hover{border-color:var(--border2);background:var(--surface2)}
-.lb-card.me{border-color:rgba(30,86,224,.4);background:rgba(30,86,224,.08)}
-.lb-card.top1{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.06)}
+.lb-card.me{border-color:rgba(100,150,255,.3);background:rgba(100,150,255,.06)}
+.lb-card.top1{border-color:rgba(240,160,32,.35);background:rgba(240,160,32,.06)}
 .lb-rank{font-family:'Bebas Neue',sans-serif;font-size:20px;min-width:34px;text-align:center;color:var(--text4);letter-spacing:1px}
-.lb-rank.r1{color:var(--wc-gold);text-shadow:0 0 10px rgba(245,158,11,.5)}.lb-rank.r2{color:#B0BEC5}.lb-rank.r3{color:#CD7F32}
+.lb-rank.r1{color:var(--wc-gold2)}.lb-rank.r2{color:#78909C}.lb-rank.r3{color:#CD7F32}
 .lb-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0;font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
 .lb-info{flex:1;min-width:0}
 .lb-name{font-size:14px;font-weight:800;color:var(--text1);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .lb-sub{font-size:11px;color:var(--text4);margin-top:3px;font-weight:500}
-.you-tag{background:rgba(30,86,224,.3);color:#93C5FD;font-size:9px;font-weight:800;padding:2px 8px;border-radius:20px;flex-shrink:0;text-transform:uppercase;letter-spacing:.5px;border:1px solid rgba(30,86,224,.3)}
+.you-tag{background:rgba(100,150,255,.15);color:#8AB8F5;font-size:9px;font-weight:800;padding:2px 8px;border-radius:20px;flex-shrink:0;text-transform:uppercase;letter-spacing:.5px;border:1px solid rgba(37,99,235,.3)}
 .lb-pts{text-align:right;flex-shrink:0}
-.lb-pts-n{font-size:20px;font-weight:900;color:var(--wc-gold3)}
+.lb-pts-n{font-size:20px;font-weight:900;color:var(--text1)}
 .lb-pts-l{font-size:9px;color:var(--text4);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
 
 /* ─────────── PROFILE ─────────── */
-.prof-hero{background:linear-gradient(135deg,var(--surface2) 0%,var(--surface3) 100%);border-radius:14px;padding:22px 24px;margin-bottom:16px;display:flex;align-items:center;gap:18px;border:1px solid rgba(245,158,11,.15);position:relative;overflow:hidden}
+.prof-hero{background:linear-gradient(135deg,rgba(40,50,70,.8) 0%,rgba(35,45,65,.8) 100%);border-radius:14px;padding:22px 24px;margin-bottom:16px;display:flex;align-items:center;gap:18px;border:1px solid rgba(37,99,235,.15);position:relative;overflow:hidden;box-shadow:0 2px 12px rgba(37,99,235,.07)}
 .prof-hero::before{content:'🏆';position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:80px;opacity:.08;pointer-events:none}
-.prof-av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;border:3px solid rgba(245,158,11,.4);flex-shrink:0;font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
-.prof-dn{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--text1)}
+.prof-av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;border:3px solid rgba(37,99,235,.3);flex-shrink:0;font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+.prof-dn{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:#8AB8F5}
 .prof-real{font-size:12px;color:var(--text4);margin-top:2px}
-.prof-email{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.08);color:var(--text2);padding:3px 10px;border-radius:20px;font-size:11px;margin-top:6px;font-weight:600;border:1px solid var(--border1)}
-.prof-pts{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--wc-gold3);margin-top:6px;letter-spacing:2px;text-shadow:0 0 20px rgba(252,211,77,.4)}
+.prof-email{display:inline-flex;align-items:center;gap:4px;background:rgba(100,150,255,.1);color:#8AB8F5;padding:3px 10px;border-radius:20px;font-size:11px;margin-top:6px;font-weight:600;border:1px solid rgba(100,150,255,.18)}
+.prof-pts{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#8AB8F5;margin-top:6px;letter-spacing:2px}
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.stat-card{background:var(--surface1);border-radius:10px;border:1px solid var(--border1);padding:14px;text-align:center}
-.stat-v{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--wc-blue);letter-spacing:2px}
+.stat-card{background:var(--surface1);border-radius:10px;border:1px solid var(--border1);padding:14px;text-align:center;box-shadow:0 1px 4px rgba(37,99,235,.05)}
+.stat-v{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#8AB8F5;letter-spacing:2px}
 .stat-l{font-size:10px;color:var(--text4);margin-top:3px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-.hist-card{background:var(--surface1);border-radius:9px;border:1px solid var(--border1);padding:11px 14px;display:flex;align-items:center;gap:11px;margin-bottom:7px;transition:all .15s}
+.hist-card{background:var(--surface1);border-radius:9px;border:1px solid var(--border1);padding:11px 14px;display:flex;align-items:center;gap:11px;margin-bottom:7px;transition:all .15s;box-shadow:0 1px 3px rgba(37,99,235,.04)}
 .hist-card:hover{border-color:var(--border2)}
 .hist-match{font-size:13px;font-weight:700;color:var(--text1)}
 .hist-meta{font-size:11px;color:var(--text4);margin-top:2px;font-weight:500}
 .pred-chip{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap;border:1px solid}
-.pred-chip.win{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3);color:#86EFAC}
-.pred-chip.draw{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);color:var(--wc-gold3)}
-.pred-chip.loss{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#FCA5A5}
+.pred-chip.win{background:rgba(37,99,235,.1);border-color:rgba(37,99,235,.3);color:#1D4ED8}
+.pred-chip.draw{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);color:#92400E}
+.pred-chip.loss{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#B91C1C}
 .hist-pts{font-size:13px;font-weight:800;min-width:38px;text-align:right;flex-shrink:0}
-.hist-pts.neg{color:#FCA5A5}.hist-pts.zero{color:var(--text4)}.hist-pts.pend{color:var(--text4)}.hist-pts.pos{color:#86EFAC}
+.hist-pts.neg{color:#B91C1C}.hist-pts.zero{color:var(--text4)}.hist-pts.pend{color:var(--text4)}.hist-pts.pos{color:#15803D}
 
 /* ─────────── SHOP ─────────── */
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.shop-card{background:var(--surface1);border-radius:14px;border:1px solid rgba(245,158,11,.25);padding:24px;text-align:center;position:relative;overflow:hidden;transition:all .2s}
-.shop-card:hover{border-color:rgba(245,158,11,.5);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.shop-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(245,158,11,.05) 0%,transparent 60%);pointer-events:none}
+.shop-card{background:var(--surface1);border-radius:14px;border:1px solid rgba(240,160,32,.18);padding:24px;text-align:center;position:relative;overflow:hidden;transition:all .2s;box-shadow:0 2px 8px rgba(245,158,11,.06)}
+.shop-card:hover{border-color:rgba(245,158,11,.45);transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,.12)}
+.shop-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(245,158,11,.03) 0%,transparent 60%);pointer-events:none}
 .shop-card.disabled{border-color:var(--border1);opacity:.6}
 .shop-card.disabled:hover{transform:none;box-shadow:none}
-.shop-icon{font-size:48px;margin-bottom:12px;filter:drop-shadow(0 2px 8px rgba(245,158,11,.4))}
+.shop-icon{font-size:48px;margin-bottom:12px}
 .shop-name{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1.5px;color:var(--text1);margin-bottom:8px}
 .shop-desc{font-size:12px;color:var(--text3);margin-bottom:14px;line-height:1.6;font-weight:500}
 .shop-price{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--wc-orange);letter-spacing:2px}
 .shop-price.dim{color:var(--text4)}
-.shop-btn{width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,var(--wc-gold2),var(--wc-gold));color:#000;font-size:13px;font-weight:800;cursor:pointer;margin-top:11px;transition:all .2s;letter-spacing:.3px}
-.shop-btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(245,158,11,.4)}
+.shop-btn{width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,var(--wc-gold2),var(--wc-gold));color:#fff;font-size:13px;font-weight:800;cursor:pointer;margin-top:11px;transition:all .2s;letter-spacing:.3px}
+.shop-btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(245,158,11,.35)}
 .shop-btn:disabled{background:var(--surface3);color:var(--text4);cursor:default;transform:none;box-shadow:none}
-.star-count{display:inline-flex;align-items:center;gap:5px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--wc-gold3);margin-bottom:14px}
+.star-count{display:inline-flex;align-items:center;gap:5px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;color:#92400E;margin-bottom:14px}
 
 /* ─────────── ADMIN ─────────── */
-.adm-section{background:var(--surface1);border-radius:14px;border:1px solid var(--border1);padding:18px 20px;margin-bottom:16px}
+.adm-section{background:var(--surface1);border-radius:14px;border:1px solid var(--border1);padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(37,99,235,.05)}
 .adm-stitle{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1.5px;color:var(--text1);margin-bottom:14px;padding-bottom:11px;border-bottom:1px solid var(--border1);display:flex;align-items:center;gap:8px}
 .user-row{background:var(--surface2);border:1px solid var(--border1);border-radius:10px;padding:11px 14px;margin-bottom:7px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
-.user-av{width:38px;height:38px;border-radius:50%;background:rgba(30,86,224,.15);color:#93C5FD;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0;border:1.5px solid rgba(30,86,224,.25);font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+.user-av{width:38px;height:38px;border-radius:50%;background:rgba(37,99,235,.1);color:#1D4ED8;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0;border:1.5px solid rgba(37,99,235,.2);font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
 .user-dn{font-size:13px;font-weight:700;color:var(--text1)}
 .user-email{font-size:11px;color:var(--text4);margin-top:1px;font-weight:500}
-.user-pts{font-size:16px;font-weight:900;color:var(--wc-gold3);min-width:52px;text-align:right}
+.user-pts{font-size:16px;font-weight:900;color:#1E3A6E;min-width:52px;text-align:right}
 .sc{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;border:1px solid}
-.sc-active{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.25);color:#86EFAC}
-.sc-banned{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.25);color:#FCA5A5}
+.sc-active{background:rgba(22,163,74,.1);border-color:rgba(22,163,74,.25);color:#15803D}
+.sc-banned{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.25);color:#B91C1C}
 .u-btn{padding:6px 12px;border:1.5px solid var(--border2);border-radius:7px;background:transparent;cursor:pointer;font-size:11px;font-weight:700;color:var(--text3);transition:all .15s}
-.u-btn:hover{border-color:var(--wc-blue2);color:#93C5FD;background:rgba(30,86,224,.1)}
-.u-btn.danger:hover{border-color:var(--wc-red);color:#FCA5A5;background:rgba(239,68,68,.1)}
-.u-btn.delete{border-color:rgba(239,68,68,.25);color:#FCA5A5}
-.u-btn.delete:hover{border-color:var(--wc-red);color:#fff;background:rgba(239,68,68,.25)}
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px}
-.modal-box{background:var(--surface1);border:1.5px solid rgba(239,68,68,.4);border-radius:14px;padding:28px 28px 22px;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 30px rgba(239,68,68,.1)}
+.u-btn:hover{border-color:var(--wc-blue2);color:#1D4ED8;background:rgba(37,99,235,.07)}
+.u-btn.danger:hover{border-color:var(--wc-red);color:#B91C1C;background:rgba(239,68,68,.07)}
+.u-btn.delete{border-color:rgba(239,68,68,.25);color:#B91C1C}
+.u-btn.delete:hover{border-color:var(--wc-red);color:#fff;background:rgba(239,68,68,.8)}
+.modal-overlay{position:fixed;inset:0;background:rgba(30,58,110,.35);backdrop-filter:blur(4px);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:var(--surface2);border:1.5px solid rgba(224,85,85,.3);border-radius:14px;padding:28px 28px 22px;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(30,58,110,.2),0 0 20px rgba(239,68,68,.08)}
 .modal-icon{font-size:42px;text-align:center;margin-bottom:10px}
-.modal-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--wc-red);text-align:center;margin-bottom:6px}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:#E07070;text-align:center;margin-bottom:6px}
 .modal-msg{font-size:13px;color:var(--text2);text-align:center;line-height:1.6;margin-bottom:20px}
-.modal-msg strong{color:var(--wc-gold3)}
+.modal-msg strong{color:var(--text1)}
 .modal-btns{display:flex;gap:9px}
 .modal-btn{flex:1;padding:11px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;transition:all .2s;border:none;letter-spacing:.3px}
-.modal-btn.cancel{background:var(--surface3);color:var(--text2);border:1.5px solid var(--border2)}
+.modal-btn.cancel{background:var(--surface2);color:var(--text2);border:1.5px solid var(--border2)}
 .modal-btn.cancel:hover{border-color:var(--border3);color:var(--text1)}
-.modal-btn.confirm{background:linear-gradient(135deg,#DC2626,var(--wc-red));color:#fff;box-shadow:0 4px 14px rgba(239,68,68,.4)}
-.modal-btn.confirm:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(239,68,68,.5)}
+.modal-btn.confirm{background:linear-gradient(135deg,#DC2626,var(--wc-red));color:#fff;box-shadow:0 4px 14px rgba(239,68,68,.35)}
+.modal-btn.confirm:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(239,68,68,.45)}
 
 .amr{background:var(--surface2);border:1px solid var(--border1);border-radius:10px;padding:11px 13px;margin-bottom:7px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .amr-name{font-size:12px;font-weight:700;color:var(--text1)}
 .amr-meta{font-size:10px;color:var(--text4);margin-top:2px;font-weight:500}
 .adm-lbl{font-size:9px;font-weight:700;color:var(--text4);text-transform:uppercase;letter-spacing:.5px;text-align:center;margin-bottom:2px}
-.ai{padding:7px 9px;border:1.5px solid var(--border2);border-radius:7px;font-size:13px;text-align:center;outline:none;color:var(--text1);background:var(--surface3);font-weight:700;width:58px;transition:border-color .15s}
+.ai{padding:7px 9px;border:1.5px solid var(--border2);border-radius:7px;font-size:13px;text-align:center;outline:none;color:var(--text1);background:var(--surface1);font-weight:700;width:58px;transition:border-color .15s}
 .ai:focus{border-color:var(--wc-blue2)}
 .score-pair{display:flex;align-items:center;gap:3px}
 .sep-v{width:1.5px;height:38px;background:var(--border1);margin:0 3px;flex-shrink:0}
@@ -326,9 +371,143 @@ body::before{content:'';position:fixed;inset:0;background:
 /* ─────────── TOAST ─────────── */
 .toast{position:fixed;bottom:22px;right:22px;padding:12px 18px;border-radius:10px;font-size:13px;font-weight:700;z-index:9999;transform:translateY(90px);opacity:0;transition:all .25s;max-width:300px;display:flex;align-items:center;gap:9px;border:1px solid;backdrop-filter:blur(8px)}
 .toast.show{transform:translateY(0);opacity:1}
-.toast.success{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3);color:#86EFAC}
-.toast.error{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.3);color:#FCA5A5}
-.toast.info{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.25);color:var(--wc-gold3)}
+
+/* ── MOBILE RESPONSIVE ── */
+@media(max-width:480px){
+  .main-content{padding:10px 10px 80px}
+  .main{padding:12px 10px}
+
+  /* Header */
+  .hdr{padding:0 10px;height:52px;gap:6px}
+  .logo-cup{font-size:22px}
+  .logo-text{font-size:18px;letter-spacing:1px}
+  .logo-sub{font-size:8px}
+  .nav{gap:2px}
+  .nav-btn{font-size:9px;padding:6px 7px;border-radius:6px;letter-spacing:0}
+  .pts-chip{font-size:11px;padding:4px 9px}
+  .user-lbl{display:none}
+  .logout-btn{font-size:10px;padding:5px 8px}
+
+  /* Match card head */
+  .mc-head{padding:6px 10px;flex-wrap:wrap;gap:4px}
+  .mc-round{font-size:11px;letter-spacing:1px}
+  .mc-venue{font-size:9px}
+  .spill{font-size:9px;padding:2px 7px}
+
+  /* Match card body — CORE FIX */
+  .mc-body{padding:10px 8px 12px}
+
+  /* Restack match layout on very small screens */
+  .match-teams{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:4px;
+    width:100%;
+  }
+  .team-side{width:100%;min-width:0}
+  .team-side.t1{align-items:flex-end}
+  .team-side.t2{align-items:flex-start}
+
+  /* Team name: allow wrap, remove fixed whitespace:nowrap */
+  .team-name{
+    font-size:10px !important;
+    padding:4px 7px !important;
+    white-space:normal !important;
+    word-break:break-word !important;
+    text-align:center !important;
+    line-height:1.25 !important;
+    max-width:100% !important;
+  }
+
+  /* Mid section shrinks to fit */
+  .match-mid{
+    min-width:0 !important;
+    width:auto !important;
+    flex-shrink:0;
+    padding:0 2px;
+  }
+  .score-box{font-size:22px;letter-spacing:2px}
+  .vs{font-size:16px}
+  .match-dt{font-size:9px}
+  .hc-inline{font-size:14px;padding:2px 6px}
+
+  /* Predict buttons */
+  .pred-row{gap:4px;margin-top:8px}
+  .pb{font-size:10px;padding:9px 3px;border-radius:7px}
+
+  /* Poll */
+  .poll-wrap{margin:8px 0 2px}
+  .poll-labels{font-size:9px}
+
+  /* Handicap */
+  .hcap{padding:7px 10px;gap:5px;font-size:11px}
+
+  /* Dropdowns */
+  .dd-bar{gap:5px;padding:8px 8px;flex-wrap:wrap}
+  .dd-sel{min-width:0;flex:1 1 calc(50% - 5px);font-size:11px;padding:7px 24px 7px 8px}
+
+  /* Filter tabs */
+  .fbar{gap:4px}
+  .ftab{font-size:10px;padding:5px 9px}
+
+  /* WC Banner */
+  .wc-banner{padding:12px 12px;flex-direction:column;align-items:flex-start;gap:8px}
+  .wc-banner::before{right:10px;font-size:70px;opacity:.05}
+  .wc-flags{font-size:22px}
+  .wc-host-flags{font-size:18px}
+
+  /* Leaderboard */
+  .lb-card{padding:9px 11px;gap:8px}
+  .lb-av{width:32px;height:32px;font-size:12px}
+  .lb-rank{font-size:16px;min-width:26px}
+  .lb-pts-n{font-size:17px}
+  .lb-name{font-size:13px;gap:5px}
+
+  /* Profile */
+  .prof-hero{padding:16px;gap:12px}
+  .prof-av{width:52px;height:52px;font-size:20px}
+  .prof-dn{font-size:18px}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-v{font-size:22px}
+
+  /* Shop */
+  .shop-grid{grid-template-columns:1fr}
+
+  /* Rules */
+  .rules-section{gap:10px}
+  .streak-milestones{gap:5px}
+  .sm-pts{font-size:13px}
+  .sm-icon{font-size:15px}
+
+  /* Auth */
+  .auth-card{padding:20px 14px}
+  .auth-title{font-size:32px}
+  .auth-trophy{font-size:48px}
+
+  /* Round header */
+  .rnd-hdr{padding:7px 12px;font-size:12px;letter-spacing:1px}
+
+  /* Admin match row */
+  .amr{padding:9px 10px;gap:6px}
+  .ai{width:48px;font-size:12px}
+  .abtn{font-size:11px;padding:7px 9px}
+}
+
+@media(max-width:360px){
+  .nav-btn{font-size:8px;padding:5px 5px}
+  .pb{font-size:9px;padding:8px 2px}
+  .team-name{font-size:9px !important;padding:3px 5px !important}
+  .score-box{font-size:18px;letter-spacing:1px}
+  .vs{font-size:14px}
+  .dd-sel{font-size:10px}
+  .match-mid{padding:0}
+  .hdr{padding:0 8px}
+  .logo-text{font-size:15px}
+}
+.toast.success{background:rgba(30,160,80,.12);border-color:rgba(30,160,80,.3);color:#4ADE80}
+.toast.error{background:rgba(200,50,50,.12);border-color:rgba(200,50,50,.3);color:#F07070}
+.toast.info{background:rgba(240,160,32,.1);border-color:rgba(240,160,32,.3);color:#FBB040}
 
 .empty-state{text-align:center;color:var(--text4);padding:50px;font-size:13px;font-weight:600}
 
@@ -383,11 +562,32 @@ body::before{content:'';position:fixed;inset:0;background:
 .cn-uzbekistan{background:#1EB53A!important}
 .cn-colombia{background:#FCD116!important;color:#000!important;text-shadow:none!important}
 
+
+/* ─────────── POLL DETAIL MODAL ─────────── */
+.poll-modal-overlay{position:fixed;inset:0;background:rgba(10,12,18,.75);backdrop-filter:blur(6px);z-index:8000;display:flex;align-items:center;justify-content:center;padding:20px}
+.poll-modal{background:var(--surface1);border:1.5px solid var(--border2);border-radius:16px;padding:0;max-width:420px;width:100%;box-shadow:0 24px 64px rgba(0,0,0,.5);overflow:hidden}
+.poll-modal-hdr{padding:18px 20px 14px;border-bottom:1px solid var(--border1);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.poll-modal-title{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1.5px;color:var(--text1);line-height:1.2}
+.poll-modal-close{background:var(--surface3);border:1px solid var(--border2);color:var(--text3);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.poll-modal-close:hover{border-color:var(--border3);color:var(--text1)}
+.poll-modal-body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.poll-section{display:flex;flex-direction:column;gap:7px}
+.poll-section-hdr{display:flex;align-items:center;gap:8px;padding-bottom:4px;border-bottom:1px solid var(--border1)}
+.poll-section-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.poll-section-lbl{font-size:12px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.5px}
+.poll-section-cnt{margin-left:auto;font-size:12px;font-weight:700;color:var(--text4)}
+.poll-user-list{display:flex;flex-wrap:wrap;gap:5px}
+.poll-user-chip{background:var(--surface3);border:1px solid var(--border2);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;color:var(--text2)}
+.poll-bar-clickable{cursor:pointer;transition:opacity .15s}
+.poll-bar-clickable:hover{opacity:.85}
+.poll-bar-clickable:hover .poll-seg{filter:brightness(1.12)}
+.poll-total{font-size:11px;color:var(--text4);text-align:center;margin-top:2px;font-weight:600}
+
 /* ─────────── SCROLLBAR ─────────── */
 ::-webkit-scrollbar{width:6px}
 ::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--surface4);border-radius:3px}
-::-webkit-scrollbar-thumb:hover{background:var(--wc-gray4)}
+::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#94A3B8}
 </style>
 
 <!-- Firebase SDK -->
@@ -419,7 +619,7 @@ body::before{content:'';position:fixed;inset:0;background:
 <div id="toast" class="toast"></div>
 
 <script>
-const SK={u:'uc6_u',p:'uc6_p',m:'uc6_m',s:'uc6_s',st:'uc6_st',su:'uc6_su'};
+const SK={u:'uc6_u',p:'uc6_p',m:'uc6_m',s:'uc6_s',st:'uc6_st',su:'uc6_su',sh:'uc6_sh',shu:'uc6_shu'};
 
 const F=()=>'';
 
@@ -444,10 +644,15 @@ const RND={g:'Vòng Bảng',r32:'Vòng 32',r16:'Vòng 16',qf:'Tứ Kết',sf:'B�
 const RICO={g:'⚽',r32:'🏟️',r16:'⚡',qf:'🔥',sf:'💥',tp:'🥉',f:'🏆'};
 const RORD=['g','r32','r16','qf','sf','tp','f'];
 // ─── SCORING RULES (FIFA WC2026) ───
-// Correct prediction: +0 points, Wrong prediction: +PEN[round] (negative)
-// Star card: đúng +50 (không nhân round), sai +0
+// Bình thường: đúng +0, sai = PEN[round]
+// ⭐ Ngôi Sao: mua=−75%|PEN|, đúng=+150%|PEN|, sai=thêm PEN bình thường
+// 🛡️ Khiên: giá theo chuỗi hiện tại, đúng=+0/hủy chuỗi, sai=trừ bình thường/hủy khiên nhưng GIỮ chuỗi
+// 🔥 Chuỗi: 5 đúng liên tiếp=+50đ; 10=+150đ; 30=+500đ
 const PEN={g:-10,r32:-30,r16:-50,qf:-60,sf:-120,tp:-200,f:-200};
 const PTS_OK={g:0,r32:0,r16:0,qf:0,sf:0,tp:0,f:0};
+const STREAK_BONUS={5:50,10:150,30:500};
+// Giá khiên theo chuỗi hiện tại của user
+function shieldPrice(streak){ return streak>=10?75:streak>=5?30:20; }
 
 // ─── FIFA WC2026 GROUP STANDINGS ENGINE ───
 // Each group has 4 teams → 3 matches each
@@ -772,6 +977,9 @@ function loadState(){
       session:JSON.parse(localStorage.getItem(SK.s)||'null'),
       stars:JSON.parse(localStorage.getItem(SK.st)||'{}'),
       starUsed:JSON.parse(localStorage.getItem(SK.su)||'{}'),
+      shields:JSON.parse(localStorage.getItem(SK.sh)||'{}'),
+      shieldUsed:JSON.parse(localStorage.getItem(SK.shu)||'{}'),
+      shieldCosts:JSON.parse(localStorage.getItem(SK.shc||'uc6_shc')||'{}'),
     };
   }catch(e){return{users:initUsers(),predictions:{},matches:genMatches(),session:null,stars:{},starUsed:{}};}
 }
@@ -783,6 +991,9 @@ function saveLocal(){
     localStorage.setItem(SK.s,JSON.stringify(S.session));
     localStorage.setItem(SK.st,JSON.stringify(S.stars));
     localStorage.setItem(SK.su,JSON.stringify(S.starUsed));
+    localStorage.setItem(SK.sh,JSON.stringify(S.shields||{}));
+    localStorage.setItem(SK.shu,JSON.stringify(S.shieldUsed||{}));
+    localStorage.setItem('uc6_shc',JSON.stringify(S.shieldCosts||{}));
   }catch(e){}
 }
 // Save to Firebase (non-blocking)
@@ -803,6 +1014,9 @@ function fbSaveAll(){
     'matches': S.matches,
     'stars': S.stars,
     'starUsed': S.starUsed,
+    'shields': S.shields||{},
+    'shieldUsed': S.shieldUsed||{},
+    'shieldCosts': S.shieldCosts||{},
   }).catch(e=>console.warn('FB saveAll err:',e));
 }
 function save(){
@@ -841,6 +1055,9 @@ function fbLoadShared(cb){
       }
       if(d.stars) S.stars=d.stars;
       if(d.starUsed) S.starUsed=d.starUsed;
+      if(d.shields) S.shields=d.shields;
+      if(d.shieldUsed) S.shieldUsed=d.shieldUsed;
+      if(d.shieldCosts) S.shieldCosts=d.shieldCosts;
       saveLocal();
     }
     cb&&cb();
@@ -915,24 +1132,71 @@ function getResult(m){
 function calcPts(uid){
   let t=0;
   const pr=S.predictions[uid]||{};
-  const used=S.starUsed[uid]||{};
-  // Cost of all purchased stars: -30 each
-  const starCost=(S.stars[uid]||0);
-  t+=starCost*(-30);
-  S.matches.forEach(m=>{
-    const res=getResult(m);if(!res)return;
-    const p=pr[m.id];if(!p)return;
+  const starUsed=S.starUsed[uid]||{};
+  const shUsed=(S.shieldUsed&&S.shieldUsed[uid])||{};
+  // Sort matches by date to compute streak correctly
+  const sorted=[...S.matches].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  let streak=0; // current correct streak at time of each match
+  const shieldCosts=S.shieldCosts&&S.shieldCosts[uid]||{};
+  sorted.forEach(m=>{
     const rnd=m.round||'g';
-    if(used[m.id]){
-      // Star used: đúng +50, sai +0 (no penalty)
-      if(p.choice===res)t+=50;
+    const pen=PEN[rnd]||PEN.g;
+    const absPen=Math.abs(pen);
+    const hasStar=starUsed[m.id];
+    const hasShield=shUsed[m.id];
+    // Deduct shield purchase cost (stored at time of purchase)
+    if(hasShield) t-=(shieldCosts[m.id]||shieldPrice(streak));
+    // Deduct star purchase cost
+    if(hasStar) t+=Math.round(-absPen*0.75);
+    const res=getResult(m);
+    if(!res)return; // match not played yet
+    const p=pr[m.id];
+    if(!p){ streak=0; return; } // no prediction = break streak
+    const correct=p.choice===res;
+    if(hasStar){
+      if(correct){ t+=Math.round(absPen*1.5); streak++; }
+      else{ t+=pen; streak=0; }
+    } else if(hasShield){
+      // đúng: +0đ, chuỗi TĂNG, khiên bị hủy
+      // sai: trừ bình thường, chuỗi KHÔNG MẤT, khiên bị hủy
+      if(correct) streak++;
+      else t+=pen; // sai: trừ điểm nhưng chuỗi giữ nguyên (không tăng, không mất)
     } else {
-      // Normal: đúng = +PTS_OK[round], sai = PEN[round]
-      if(p.choice===res)t+=(PTS_OK[rnd]||PTS_OK.g);
-      else t+=(PEN[rnd]||PEN.g);
+      if(correct){ streak++; }
+      else{ streak=0; t+=pen; }
     }
+    // Streak bonus milestones
+    if(STREAK_BONUS[streak]) t+=STREAK_BONUS[streak];
   });
   return t;
+}
+// Tính streak hiện tại của user (chuỗi đúng chưa bị phá)
+function calcStreak(uid){
+  const pr=S.predictions[uid]||{};
+  const shUsed=(S.shieldUsed&&S.shieldUsed[uid])||{};
+  const starUsed=S.starUsed[uid]||{};
+  const sorted=[...S.matches].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  let streak=0;
+  for(const m of sorted){
+    const res=getResult(m);
+    if(!res) continue;
+    const p=pr[m.id];
+    if(!p){ streak=0; continue; }
+    const correct=p.choice===res;
+    const hasShield=shUsed[m.id];
+    const hasStar=starUsed[m.id];
+    if(hasStar){
+      if(correct) streak++;
+      else streak=0;
+    } else if(hasShield){
+      // đúng: chuỗi tăng; sai: chuỗi giữ nguyên (không mất)
+      if(correct) streak++;
+    } else {
+      if(correct) streak++;
+      else streak=0;
+    }
+  }
+  return streak;
 }
 function updatePts(){S.users.forEach(u=>{if(!u.isAdmin)u.points=calcPts(u.id);});}
 const emailOk=e=>e.includes('@')&&e.includes('.')&&e.trim().length>5;
@@ -968,23 +1232,20 @@ function renderAuth(){
   </div></div>`;
 }
 function renderLoginF(){
-  return`<div class="fg"><label>Tên đăng nhập / Email <span class="req">*</span></label>
-    <div class="iw"><input type="text" id="le" placeholder="admin hoặc email của bạn" autocomplete="username"></div></div>
+  return`<div class="fg"><label>Tên đăng nhập <span class="req">*</span></label>
+    <div class="iw"><input type="text" id="le" placeholder="Tên đăng nhập của bạn" autocomplete="username"></div></div>
   <div class="fg"><label>Mật khẩu <span class="req">*</span></label>
     <div class="iw"><input type="password" id="lp" placeholder="Mật khẩu" autocomplete="current-password"></div></div>
   <div id="lerr" class="auth-err"></div>
   <button class="auth-btn login" onclick="doLogin()">🚀 Vào Uôn Cắp</button>`;
 }
 function renderRegF(){
-  return`<div class="fg"><label>Họ và tên thật <span class="req">*</span></label>
-    <div class="iw"><input type="text" id="rn" placeholder="Nguyễn Văn A" maxlength="50" oninput="lc('n')"><span class="ck" id="ckn"></span></div>
-    <div class="fhint tip" id="hn">Tên thật, dùng nội bộ</div></div>
+  return`<div class="fg"><label>Tên đăng nhập <span class="req">*</span></label>
+    <div class="iw"><input type="text" id="rn" placeholder="Tên dùng để đăng nhập" maxlength="50" oninput="lc('n')"><span class="ck" id="ckn"></span></div>
+    <div class="fhint tip" id="hn">Tên để định danh tài khoản</div></div>
   <div class="fg"><label>Nickname trên BXH <span class="req">*</span></label>
     <div class="iw"><input type="text" id="rd" placeholder="VD: TigerFC, StarPlayer..." maxlength="20" oninput="lc('d')"><span class="ck" id="ckd"></span></div>
     <div class="fhint tip" id="hd">3–20 ký tự, hiển thị trên bảng xếp hạng</div></div>
-  <div class="fg"><label>Email <span class="req">*</span></label>
-    <div class="iw"><input type="email" id="re" placeholder="email@domain.com" oninput="lc('e')" autocomplete="username"><span class="ck" id="cke"></span></div>
-    <div class="fhint tip" id="he">Địa chỉ email hợp lệ</div></div>
   <div class="fg"><label>Mật khẩu <span class="req">*</span></label>
     <div class="iw"><input type="password" id="rp" placeholder="Tối thiểu 6 ký tự" oninput="lc('pw')" autocomplete="new-password"><span class="ck" id="ckpw"></span></div></div>
   <div class="fg"><label>Xác nhận mật khẩu <span class="req">*</span></label>
@@ -1024,19 +1285,17 @@ function doLogin(){
 function doReg(){
   const name=(document.getElementById('rn')?.value||'').trim();
   const disp=(document.getElementById('rd')?.value||'').trim();
-  const email=(document.getElementById('re')?.value||'').trim().toLowerCase();
   const pw=document.getElementById('rp')?.value||'';
   const pw2=document.getElementById('rp2')?.value||'';
   const err=document.getElementById('rerr'),suc=document.getElementById('rsuc');
   err.className='auth-err';suc.className='auth-suc';
-  if(!name||!disp||!email||!pw||!pw2){err.textContent='Vui lòng điền đầy đủ tất cả các trường';err.className='auth-err show';return;}
-  if(!emailOk(email)){err.textContent='Email không hợp lệ';err.className='auth-err show';return;}
-  if(emailTaken(email)){err.textContent='Email này đã được đăng ký trong hệ thống';err.className='auth-err show';return;}
+  if(!name||!disp||!pw||!pw2){err.textContent='Vui lòng điền đầy đủ tất cả các trường';err.className='auth-err show';return;}
   if(!dispOk(disp)){err.textContent='Nickname phải từ 3 đến 20 ký tự';err.className='auth-err show';return;}
   if(dispTaken(disp)){err.textContent='Nickname này đã có người sử dụng';err.className='auth-err show';return;}
   if(!pwOk(pw)){err.textContent='Mật khẩu cần ít nhất 6 ký tự';err.className='auth-err show';return;}
   if(pw!==pw2){err.textContent='Mật khẩu xác nhận không khớp';err.className='auth-err show';return;}
   const uid='u'+Date.now();
+  const email=uid+'@local';
   const newUser={id:uid,email,password:pw,name,displayName:disp,isAdmin:false,points:0,status:'active',createdAt:new Date().toISOString()};
   S.users.push(newUser);
   // Push new user directly to Firebase
@@ -1055,7 +1314,7 @@ function renderMain(){
   const u=S.users.find(x=>x.id===S.session);
   const navs=u.isAdmin?
     [{k:'matches',l:'⚽ Lịch đấu'},{k:'leaderboard',l:'🏆 Bảng XH'},{k:'profile',l:'👤 Cá nhân'},{k:'admin',l:'⚙️ Admin'}]:
-    [{k:'matches',l:'⚽ Lịch đấu'},{k:'leaderboard',l:'🏆 Bảng XH'},{k:'profile',l:'👤 Cá nhân'},{k:'shop',l:'⭐ Shop'}];
+    [{k:'matches',l:'⚽ Lịch đấu'},{k:'leaderboard',l:'🏆 Bảng XH'},{k:'profile',l:'👤 Cá nhân'},{k:'shop',l:'⭐ Shop'},{k:'rules',l:'📖 Luật'}];
   const nav=navs.map(n=>`<button class="nav-btn ${page===n.k?'active':''}" onclick="gp('${n.k}')">${n.l}</button>`).join('');
   const dn=u.displayName||u.name;
   let content='';
@@ -1064,6 +1323,7 @@ function renderMain(){
   else if(page==='profile')content=renderProfile(u);
   else if(page==='admin'&&u.isAdmin)content=renderAdmin();
   else if(page==='shop')content=renderShop(u);
+  else if(page==='rules')content=renderRules();
   return`<div class="hdr">
     <div class="logo">
       <span class="logo-cup">🏆</span>
@@ -1076,17 +1336,112 @@ function renderMain(){
 }
 
 /* ── MATCHES ── */
+function renderPoll(mid,team1,team2){
+  const allPreds=Object.values(S.predictions).map(function(up){return up[mid];}).filter(Boolean);
+  const tot=allPreds.length;
+  if(tot===0)return '<div class="poll-labels" style="justify-content:center;font-size:11px;color:var(--text4)">Chưa có ai dự đoán</div>';
+  const w=allPreds.filter(function(p){return p.choice==='win';}).length;
+  const d=allPreds.filter(function(p){return p.choice==='draw';}).length;
+  const l=allPreds.filter(function(p){return p.choice==='loss';}).length;
+  const pw=Math.round(w/tot*100);
+  const pd=Math.round(d/tot*100);
+  const pl=100-pw-pd;
+  const wLabel=pw>=12?pw+'%':'';
+  const dLabel=pd>=12?pd+'%':'';
+  const lLabel=pl>=12?pl+'%':'';
+  const safeId='poll-'+mid;
+  // Store match info on window for retrieval
+  window._pollMeta=window._pollMeta||{};
+  window._pollMeta[mid]={team1,team2};
+  return '<div class="poll-wrap">'
+    +'<div class="poll-bar poll-bar-clickable" onclick="showPollDetail('+mid+')" title="Click để xem chi tiết">'
+    +(pw>0?'<div class="poll-seg win" style="width:'+pw+'%">'+wLabel+'</div>':'')
+    +(pd>0?'<div class="poll-seg draw" style="width:'+pd+'%">'+dLabel+'</div>':'')
+    +(pl>0?'<div class="poll-seg loss" style="width:'+pl+'%">'+lLabel+'</div>':'')
+    +'</div>'
+    +'<div style="display:flex;align-items:center;justify-content:space-between;margin-top:5px">'
+    +'<div class="poll-labels" style="flex:1">'
+    +'<span class="poll-lbl"><span class="poll-dot" style="background:#5B8DEE"></span><span style="color:#8AB8F5;font-weight:800">'+pw+'%</span> '+team1+'</span>'
+    +'<span class="poll-lbl"><span class="poll-dot" style="background:#F0A020"></span><span style="color:#F0A020;font-weight:800">'+pd+'%</span> Hòa</span>'
+    +'<span class="poll-lbl"><span class="poll-dot" style="background:#E05555"></span><span style="color:#E07070;font-weight:800">'+pl+'%</span> '+team2+'</span>'
+    +'</div>'
+    +'<span style="font-size:10px;color:var(--text4);cursor:pointer;padding:2px 7px;border-radius:4px;border:1px solid var(--border1);background:var(--surface3)" onclick="showPollDetail('+mid+')">👥 '+tot+'</span>'
+    +'</div>'
+    +'</div>';
+}
+
+function showPollDetail(mid){
+  const meta=(window._pollMeta||{})[mid]||{};
+  const team1=meta.team1||'Đội 1';
+  const team2=meta.team2||'Đội 2';
+  // Collect user names per choice
+  const byChoice={win:[],draw:[],loss:[]};
+  S.users.filter(u=>!u.isAdmin).forEach(u=>{
+    const p=(S.predictions[u.id]||{})[mid];
+    if(p&&byChoice[p.choice]!==undefined) byChoice[p.choice].push(u.displayName||u.name);
+  });
+  const tot=byChoice.win.length+byChoice.draw.length+byChoice.loss.length;
+  function chips(arr){ return arr.length?arr.map(n=>'<span class="poll-user-chip">'+n+'</span>').join(''):'<span style="font-size:11px;color:var(--text4)">Không có</span>'; }
+  const pw=tot?Math.round(byChoice.win.length/tot*100):0;
+  const pd=tot?Math.round(byChoice.draw.length/tot*100):0;
+  const pl=100-pw-pd;
+
+  const overlay=document.createElement('div');
+  overlay.className='poll-modal-overlay';
+  overlay.id='poll-detail-modal';
+  overlay.innerHTML=`<div class="poll-modal">
+    <div class="poll-modal-hdr">
+      <div>
+        <div class="poll-modal-title">${team1} vs ${team2}</div>
+        <div style="font-size:11px;color:var(--text4);margin-top:3px">Tổng ${tot} dự đoán · Click ngoài để đóng</div>
+      </div>
+      <button class="poll-modal-close" onclick="closePollDetail()">✕</button>
+    </div>
+    <div class="poll-modal-body">
+      <div style="display:flex;border-radius:8px;overflow:hidden;height:20px;gap:2px">
+        ${pw>0?'<div style="width:'+pw+'%;background:linear-gradient(135deg,#4A7FD4,#6B9FE4);border-radius:6px 0 0 6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff">'+pw+'%</div>':''}
+        ${pd>0?'<div style="width:'+pd+'%;background:linear-gradient(135deg,#D4891A,#F0A020);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff">'+pd+'%</div>':''}
+        ${pl>0?'<div style="width:'+pl+'%;background:linear-gradient(135deg,#C04040,#E05555);border-radius:0 6px 6px 0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff">'+pl+'%</div>':''}
+      </div>
+      <div class="poll-section">
+        <div class="poll-section-hdr">
+          <span class="poll-section-dot" style="background:#5B8DEE"></span>
+          <span class="poll-section-lbl">${team1} thắng</span>
+          <span class="poll-section-cnt">${byChoice.win.length} người</span>
+        </div>
+        <div class="poll-user-list">${chips(byChoice.win)}</div>
+      </div>
+      <div class="poll-section">
+        <div class="poll-section-hdr">
+          <span class="poll-section-dot" style="background:#F0A020"></span>
+          <span class="poll-section-lbl">🤝 Hòa</span>
+          <span class="poll-section-cnt">${byChoice.draw.length} người</span>
+        </div>
+        <div class="poll-user-list">${chips(byChoice.draw)}</div>
+      </div>
+      <div class="poll-section">
+        <div class="poll-section-hdr">
+          <span class="poll-section-dot" style="background:#E05555"></span>
+          <span class="poll-section-lbl">${team2} thắng</span>
+          <span class="poll-section-cnt">${byChoice.loss.length} người</span>
+        </div>
+        <div class="poll-user-list">${chips(byChoice.loss)}</div>
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closePollDetail();});
+}
+function closePollDetail(){
+  const el=document.getElementById('poll-detail-modal');if(el)el.remove();
+}
 function renderMatches(u){
   const GS=['all','A','B','C','D','E','F','G','H','I','J','K','L'];
-  const gt=GS.map(g=>`<button class="ftab ${grp===g?'active':''}" onclick="sg('${g}')">${g==='all'?'Tất cả':'Bảng '+g}</button>`).join('');
+  const RL={all:'Tất cả vòng',g:'Vòng Bảng',r32:'Vòng 32',r16:'Vòng 16',qf:'Tứ Kết',sf:'Bán Kết',tp:'Hạng Ba',f:'Chung Kết'};
   const RS=['all','g','r32','r16','qf','sf','tp','f'];
-  const RL={all:'Tất cả',g:'Vòng Bảng',r32:'Vòng 32',r16:'Vòng 16',qf:'Tứ Kết',sf:'Bán Kết',tp:'Hạng Ba',f:'Chung Kết'};
-  const rt=RS.map(r=>`<button class="ftab ${filt===r?'active':''}" onclick="sf2('${r}')">${RL[r]}</button>`).join('');
-
-  // Status + prediction filter bar
   const preds=S.predictions[u.id]||{};
-  const SFL=[
-    {k:'all',l:'Tất cả'},
+  const SFLO=[
+    {k:'all',l:'Tất cả trạng thái'},
     {k:'upcoming',l:'⏳ Sắp diễn ra'},
     {k:'live',l:'🔴 Đang diễn ra'},
     {k:'finished',l:'✅ Đã diễn ra'},
@@ -1095,7 +1450,11 @@ function renderMatches(u){
       {k:'unpredicted',l:'❓ Chờ dự đoán'},
     ]:[]),
   ];
-  const st_bar=SFL.map(s=>`<button class="ftab ${sfilt===s.k?'active stab-'+s.k:''}" onclick="ssf('${s.k}')">${s.l}</button>`).join('');
+  const ddBar=`<div class="dd-bar">
+    <select class="dd-sel" onchange="ssf(this.value)">${SFLO.map(s=>`<option value="${s.k}" ${sfilt===s.k?'selected':''}>${s.l}</option>`).join('')}</select>
+    <select class="dd-sel" onchange="sf2(this.value)">${RS.map(r=>`<option value="${r}" ${filt===r?'selected':''}>${RL[r]}</option>`).join('')}</select>
+    <select class="dd-sel" onchange="sg(this.value)">${GS.map(g=>`<option value="${g}" ${grp===g?'selected':''}>${g==='all'?'Tất cả bảng':'Bảng '+g}</option>`).join('')}</select>
+  </div>`;
 
   // Count for badge hints
   const counts={};
@@ -1142,56 +1501,24 @@ function renderMatches(u){
         if(pred&&pred.choice===type){if(res)c+=pred.choice===res?' correct':' wrong';else c+=' sel';}
         return c;
       };
-      // Build handicap display for match-mid
+      // Handicap: compute badge for the receiving (positive) side, shown next to that team's name
       const hasHC=m.handicap1!==0||m.handicap2!==0;
-      // Determine who gives handicap: the one with positive HC gives to the other
-      // hc1>0 means team1 receives extra goals; hc1<0 means team1 gives
-      // Convention: negative = gives (stronger team), positive = receives
-      let hcMid='';
+      const fmtHC=v=>{
+        if(v===0)return'0';
+        const abs=Math.abs(v);
+        const frac={0.25:'¼',0.5:'½',0.75:'¾',1.25:'1¼',1.5:'1½',1.75:'1¾',2.5:'2½'};
+        const base=frac[Math.round(abs*100)/100]||String(abs);
+        return(v>0?'+':'')+base;
+      };
+      let hcBadge1='', hcBadge2='', hcAdj='';
       if(hasHC){
-        // Figure out the handicap narrative clearly
-        // e.g. hc1=-1, hc2=0 → team1 chấp team2 1 trái
-        // e.g. hc1=0.5, hc2=0 → team2 chấp team1 0.5 trái (team2 là kèo trên)
         const h1=m.handicap1, h2=m.handicap2;
-        const fmtHC=v=>{
-          if(v===0)return'0';
-          const abs=Math.abs(v);
-          // Format: 0.25→1/4, 0.5→1/2, 0.75→3/4, 1.25→1 1/4, 1.5→1 1/2
-          const frac={0.25:'¼',0.5:'½',0.75:'¾',1.25:'1¼',1.5:'1½',1.75:'1¾',2.5:'2½'};
-          return frac[abs]||String(abs);
-        };
-        // Diff: net handicap from team1 perspective = h1 - h2
-        // If h1 < h2: team1 is giving (kèo trên), value = h2-h1
-        // If h1 > h2: team1 is receiving (kèo dưới)
-        // If h1 === h2: even
-        let giveTeam='', recTeam='', hcAmt='';
-        if(h1<h2){ giveTeam=m.team1; recTeam=m.team2; hcAmt=fmtHC(h2-h1); }
-        else if(h2<h1){ giveTeam=m.team2; recTeam=m.team1; hcAmt=fmtHC(h1-h2); }
-        // Full team name for handicap display
-        const sn1=m.team1;
-        const sn2=m.team2;
-        const adj1=res?`${m.score1+h1}`:'';
-        const adj2=res?`${m.score2+h2}`:'';
-        if(giveTeam){
-          const gn=giveTeam===m.team1?sn1:sn2;
-          const rn=recTeam===m.team1?sn1:sn2;
-          hcMid=`<div class="hc-box">
-            <div class="hc-label">TỶ LỆ CHẤP</div>
-            <div class="hc-row">
-              <span class="hc-team">${gn}</span>
-              <span class="hc-val gives">−${hcAmt}</span>
-              <span style="font-size:9px;color:var(--text4);font-weight:700">vs</span>
-              <span class="hc-val gets">+${hcAmt}</span>
-              <span class="hc-team">${rn}</span>
-            </div>
-            ${res?`<div class="hc-adj">Tỷ số điều chỉnh: ${adj1} – ${adj2}</div>`:''}
-          </div>`;
-        } else {
-          // Equal handicap (both same value, rare) — show as chấp đồng
-          hcMid=`<div class="hc-box">
-            <div class="hc-label">CHẤP ĐỒNG (${fmtHC(h1)})</div>
-          </div>`;
-        }
+        const adj1=res?`${Number(m.score1)+h1}`:'';
+        const adj2=res?`${Number(m.score2)+h2}`:'';
+        // Show badge only on the side that receives (positive/higher value)
+        if(h1>h2) hcBadge1=`<span class="hc-inline gets">${fmtHC(h1)}</span>`;
+        else if(h2>h1) hcBadge2=`<span class="hc-inline gets">${fmtHC(h2)}</span>`;
+        if(res) hcAdj=`<div class="hc-adj" style="text-align:center;margin:2px auto">Tỷ số điều chỉnh: ${adj1} – ${adj2}</div>`;
       }
       const _s1=m.score1,_s2=m.score2;
       const score=(_s1!==null&&_s1!==undefined&&_s2!==null&&_s2!==undefined)
@@ -1202,8 +1529,13 @@ function renderMatches(u){
       const okPts=PTS_OK[rnd]||PTS_OK.g;
       const grpTag=m.group&&!['R32','R16','QF','SF','TP','F'].includes(m.group)?`Bảng ${m.group} · `:'';
       const usedOnThis=(S.starUsed[u.id]||{})[m.id];
+      const usedShieldOnThis=(S.shieldUsed&&S.shieldUsed[u.id]&&S.shieldUsed[u.id][m.id]);
       const ptTag=res&&pred
-        ?`<span class="result-tag ${pred.choice===res?'correct':'wrong'}">${usedOnThis?(pred.choice===res?'⭐ Đúng · +50đ':'⭐ Sai · 0 điểm'):(pred.choice===res?`✓ Đúng · +0đ`:`✗ Sai · ${base}đ`)}</span>`
+        ?`<span class="result-tag ${pred.choice===res?'correct':'wrong'}">${
+            usedOnThis?(pred.choice===res?'⭐ Đúng · +'+Math.round(Math.abs(base)*1.5)+'đ':'⭐ Sai · '+base+'đ thêm'):
+            usedShieldOnThis?(pred.choice===res?'🛡️ Đúng · +0đ (chuỗi +1)':'🛡️ Sai · '+base+'đ (chuỗi giữ nguyên)'):
+            (pred.choice===res?'✓ Đúng · +0đ':'✗ Sai · '+base+'đ')
+          }</span>`
         :res?`<span class="result-tag pending">⚠️ Bạn chưa đặt trận này</span>`
         :`<span class="result-tag pending">🎯 Đúng: +0đ · Sai: ${base}đ</span>`;
       html+=`<div class="mc">
@@ -1214,16 +1546,22 @@ function renderMatches(u){
         </div>
         <div class="mc-body">
           <div class="match-teams">
-            <div class="team-side">
-              <div class="team-name ${CC[m.team1]||''}">${m.team1.toUpperCase()}</div>
+            <div class="team-side t1">
+              <div class="team-row">
+                <div class="team-name ${CC[m.team1]||''}">${m.team1.toUpperCase()}</div>
+                ${hcBadge1}
+              </div>
             </div>
             <div class="match-mid">
               <div class="match-dt">${grpTag}${dStr}</div>
               ${score}
-              ${hcMid}
+              ${hcAdj}
             </div>
-            <div class="team-side">
-              <div class="team-name ${CC[m.team2]||''}">${m.team2.toUpperCase()}</div>
+            <div class="team-side t2">
+              <div class="team-row">
+                ${hcBadge2}
+                <div class="team-name ${CC[m.team2]||''}">${m.team2.toUpperCase()}</div>
+              </div>
             </div>
           </div>
           ${!u.isAdmin?`
@@ -1232,11 +1570,24 @@ function renderMatches(u){
             <button class="${bCls('draw')}" ${!canPred?'disabled':''} onclick="pred(${m.id},'draw')">🤝 Hòa</button>
             <button class="${bCls('loss')}" ${!canPred?'disabled':''} onclick="pred(${m.id},'loss')">${m.team2} thắng</button>
           </div>
+          ${renderPoll(m.id,m.team1,m.team2)}
           ${st==='upcoming'?(()=>{
-            const inv2=S.stars[u.id]||0;
-            if(hasStar)return`<div class="star-on">⭐ Ngôi Sao Hy Vọng đang áp dụng · Đúng: +50đ · Sai: không trừ thêm</div>`;
-            if(inv2>0)return`<button class="star-btn" onclick="useStar(${m.id})">⭐ Dùng Ngôi Sao Hy Vọng (còn ${inv2}) — Đúng: +50đ · Sai: không trừ thêm</button>`;
-            return`<button class="star-btn" style="opacity:.45;cursor:default" disabled>⭐ Không có thẻ — Mua trong Shop (−30đ/thẻ)</button>`;
+            const rnd2=m.round||'g';
+            const absPen=Math.abs(PEN[rnd2]||PEN.g);
+            const starCost=Math.round(absPen*0.75);
+            const starWin=Math.round(absPen*1.5);
+            const curStreak=calcStreak(u.id);
+            const shCost=shieldPrice(curStreak);
+            const shTier=curStreak>=10?'Tier 3 (chuỗi 10+)':curStreak>=5?'Tier 2 (chuỗi 5–9)':'Tier 1 (chuỗi 0–4)';
+            const usedShield=(S.shieldUsed&&S.shieldUsed[u.id]&&S.shieldUsed[u.id][m.id]);
+            const storedShCost=(S.shieldCosts&&S.shieldCosts[u.id]&&S.shieldCosts[u.id][m.id])||shCost;
+            let starHtml='';
+            if(hasStar) starHtml=`<div class="star-on" style="justify-content:space-between">⭐ Ngôi Sao · −${starCost}đ · Đúng: +${starWin}đ · Sai: −${absPen}đ thêm<button onclick="cancelStar(${m.id})" style="background:none;border:none;cursor:pointer;color:#F09090;font-size:11px;font-weight:700;padding:0 0 0 8px">✕ Hủy</button></div>`;
+            else if(!usedShield) starHtml=`<button class="star-btn" onclick="buyStar(${m.id})">⭐ Mua Ngôi Sao (−${starCost}đ) · Đúng: +${starWin}đ · Sai: −${absPen}đ thêm</button>`;
+            let shieldHtml='';
+            if(usedShield) shieldHtml=`<div class="shield-on" style="justify-content:space-between">🛡️ Khiên · −${storedShCost}đ · Đúng: +0đ, chuỗi tăng · Sai: trừ bình thường, GIỮ chuỗi<button onclick="cancelShield(${m.id})" style="background:none;border:none;cursor:pointer;color:#A0B0F5;font-size:11px;font-weight:700;padding:0 0 0 8px">✕ Hủy</button></div>`;
+            else if(!hasStar) shieldHtml=`<button class="shield-btn" onclick="buyShield(${m.id})">🛡️ Mua Khiên ${shTier} · −${shCost}đ · Sai: GIỮ chuỗi ${curStreak} trận</button>`;
+            return starHtml+shieldHtml;
           })():''}
           ${ptTag}
           `:`<div class="info-box" style="margin-top:11px">⚙️ Admin quản lý handicap và kết quả tại trang Admin</div>`}
@@ -1254,10 +1605,7 @@ function renderMatches(u){
       <div class="wc-host-lbl">USA · Mexico · Canada</div>
     </div>
   </div>
-  <div class="info-box">⚡ Điểm phạt nếu sai: VB −10 · V32 −30 · V16 −50 · TK −60 · BK −120 · CK −200. Đoán đúng: +0đ. ⭐ Ngôi Sao: mua −30đ, đúng +50đ, sai 0đ. Chỉ đặt được trước giờ đấu (giờ VN +7).</div>
-  <div class="fbar">${st_bar}</div>
-  <div class="fbar">${gt}</div>
-  <div class="fbar">${rt}</div>
+  ${ddBar}
   <div class="match-list">${html||'<div class="empty-state">Không có trận đấu phù hợp</div>'}</div>`;
 }
 
@@ -1278,7 +1626,7 @@ function renderLB(u){
       <div class="lb-av" style="background:${col}22;color:${col};border:2px solid ${col}44">${dn[0].toUpperCase()}</div>
       <div class="lb-info">
         <div class="lb-name">${dn}${p.id===u.id?'<span class="you-tag">Bạn</span>':''}</div>
-        <div class="lb-sub">${p.name} · ${tot} dự đoán · ${cor} đúng · ${tot>0?Math.round(cor/tot*100):0}%</div>
+        <div class="lb-sub">${p.name} · ${cor}/${tot} đúng · 🔥${calcStreak(p.id)}</div>
       </div>
       <div class="lb-pts">
         <div class="lb-pts-n">${p.points}</div>
@@ -1300,7 +1648,7 @@ function renderProfile(u){
   const AV_COLORS=['#F97316','#1E56E0','#22C55E','#8B5CF6','#EC4899','#F59E0B'];
   const avColor=AV_COLORS[u.id.charCodeAt(u.id.length-1)%AV_COLORS.length]||'#F97316';
   const hist=S.matches.filter(m=>pr[m.id]).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,30).map(m=>{
-    const p=pr[m.id];const res=getResult(m);const hasStar=(S.starUsed[u.id]||{})[m.id];
+    const p=pr[m.id];const res=getResult(m);const hasStar=(S.starUsed[u.id]||{})[m.id];const hasShield=(S.shieldUsed&&S.shieldUsed[u.id]&&S.shieldUsed[u.id][m.id]);
     const base=PEN[m.round]||PEN.g;
     const usedHist=(S.starUsed[u.id]||{})[m.id];
     const pts=res?(usedHist?(p.choice===res?50:0):(p.choice===res?0:base)):null;
@@ -1309,7 +1657,7 @@ function renderProfile(u){
       <div style="flex-shrink:0;display:flex;align-items:center"></div>
       <div style="flex:1;min-width:0">
         <div class="hist-match">${m.team1} vs ${m.team2}</div>
-        <div class="hist-meta">${RND[m.round]}${hasStar?' · ⭐ Ngôi Sao':''} · ${new Date(m.date).toLocaleDateString('vi-VN')}</div>
+        <div class="hist-meta">${RND[m.round]}${hasStar?' · ⭐ Ngôi Sao':hasShield?' · 🛡️ Khiên':''} · ${new Date(m.date).toLocaleDateString('vi-VN')}</div>
       </div>
       <span class="pred-chip ${p.choice}">${cl}</span>
       <span class="hist-pts ${pts===null?'pend':pts<0?'neg':pts>0?'pos':'zero'}">${pts===null?'Chờ':pts===0?'+0đ':pts>0?'+'+pts+'đ':pts+'đ'}</span>
@@ -1328,6 +1676,16 @@ function renderProfile(u){
     <div class="stat-card"><div class="stat-v">${tot}</div><div class="stat-l">Dự đoán</div></div>
     <div class="stat-card"><div class="stat-v">${cor}</div><div class="stat-l">Đúng</div></div>
     <div class="stat-card"><div class="stat-v">${tot>0?Math.round(cor/tot*100):0}%</div><div class="stat-l">Chính xác</div></div>
+    <div class="stat-card" style="background:linear-gradient(135deg,rgba(249,115,22,.1),rgba(234,88,12,.06));border-color:rgba(249,115,22,.25)"><div class="stat-v" style="color:#FB923C">🔥${calcStreak(u.id)}</div><div class="stat-l">Chuỗi hiện tại</div></div>
+  </div>
+  <div class="info-box" style="flex-direction:column;gap:3px;margin-bottom:6px">
+    <div style="font-weight:800;font-size:12px">🔥 Thưởng chuỗi trả lời đúng</div>
+    <div style="font-size:11px;color:var(--text3)">
+      ${calcStreak(u.id)>=30?'✅':'⬜'} 30 trận liên tiếp → <strong style="color:#FCD34D">+500đ</strong> &nbsp;
+      ${calcStreak(u.id)>=10?'✅':'⬜'} 10 trận → <strong style="color:#FCD34D">+150đ</strong> &nbsp;
+      ${calcStreak(u.id)>=5?'✅':'⬜'} 5 trận → <strong style="color:#FCD34D">+50đ</strong>
+    </div>
+    <div style="font-size:11px;color:var(--text4)">Tier Khiên hiện tại: ${calcStreak(u.id)>=10?'Tier 3 (−75đ)':calcStreak(u.id)>=5?'Tier 2 (−30đ)':'Tier 1 (−20đ)'}</div>
   </div>`:''}
   <div class="pg-head"><div class="pg-title">Lịch sử dự đoán</div></div>
   ${hist||'<div class="empty-state">Chưa có dự đoán nào</div>'}`;
@@ -1335,26 +1693,41 @@ function renderProfile(u){
 
 /* ── SHOP ── */
 function renderShop(u){
-  const inv=S.stars[u.id]||0;
-  const usedCount=Object.values(S.starUsed[u.id]||{}).filter(Boolean).length;
+  const starCount=Object.values(S.starUsed[u.id]||{}).filter(Boolean).length;
+  const shCount=Object.values((S.shieldUsed&&S.shieldUsed[u.id])||{}).filter(Boolean).length;
   return`<div class="pg-head"><div class="pg-title">Shop đặc biệt</div><span class="badge badge-gold">WC2026</span></div>
   <div class="info-box" style="flex-direction:column;gap:4px">
-    <div>Bạn đang có <span class="star-count">⭐ ${inv} Ngôi Sao Hy Vọng</span> chưa dùng · Đã dùng: <strong>${usedCount}</strong> thẻ</div>
-    <div style="font-size:11px;color:var(--text4)">Mỗi thẻ trừ ngay −30 điểm · Đoán đúng cộng +50 · Đoán sai không mất thêm</div>
+    <div>Đã mua: <span class="star-count">⭐ ${starCount} Ngôi Sao</span> · <span class="star-count" style="background:rgba(99,102,241,.1);border-color:rgba(99,102,241,.25);color:#A5B4FC">🛡️ ${shCount} Khiên</span></div>
+    <div style="font-size:11px;color:var(--text4)">Mua trực tiếp tại từng trận trong Lịch thi đấu · Giá tự động theo điểm phạt của vòng đó</div>
   </div>
   <div class="shop-grid">
     <div class="shop-card">
       <div class="shop-icon">⭐</div>
       <div class="shop-name">Ngôi Sao Hy Vọng</div>
       <div class="shop-desc">
-        💸 Mua thẻ: <strong style="color:#FCA5A5">−30 điểm ngay</strong><br>
-        ✅ Dự đoán <strong>đúng</strong> → cộng <strong style="color:#86EFAC">+50 điểm</strong><br>
-        ❌ Dự đoán <strong>sai</strong> → <strong>không mất thêm điểm</strong><br>
-        🔥 Tốt hơn điểm thông thường khi dự đoán khó!<br>
-        <br>Áp dụng cho 1 trận duy nhất. Phải kích hoạt trước giờ đấu.
+        💸 Mua: <strong style="color:#FCA5A5">−75% điểm phạt của trận</strong><br>
+        ✅ Đoán <strong>đúng</strong> → <strong style="color:#86EFAC">+150% điểm phạt</strong><br>
+        ❌ Đoán <strong>sai</strong> → bị trừ thêm <strong style="color:#FCA5A5">điểm phạt bình thường</strong><br>
+        🔥 High risk, high reward — xứng đáng khi bạn tự tin!<br>
+        <br>Giá & phần thưởng thay đổi theo vòng đấu.
       </div>
-      <div class="shop-price">−30 điểm / thẻ</div>
-      <button class="shop-btn" onclick="claimStar()">⭐ Mua thẻ (−30đ)</button>
+      <div class="shop-price" style="font-size:14px;font-weight:700;color:var(--text3)">Mua tại từng trận trong Lịch đấu</div>
+      <button class="shop-btn" disabled style="opacity:.5;cursor:default">Vào Lịch đấu để mua</button>
+    </div>
+    <div class="shop-card" style="border-color:rgba(99,102,241,.35)">
+      <div class="shop-icon">🛡️</div>
+      <div class="shop-name">Khiên Bảo Kê</div>
+      <div class="shop-desc">
+        🛡️ Bảo vệ chuỗi đúng của bạn!<br>
+        💸 <strong>Tier 1</strong> (chuỗi 0–4): <strong style="color:#FCA5A5">−20đ</strong><br>
+        💸 <strong>Tier 2</strong> (chuỗi 5–9): <strong style="color:#FCA5A5">−30đ</strong><br>
+        💸 <strong>Tier 3</strong> (chuỗi 10+): <strong style="color:#FCA5A5">−75đ</strong><br>
+        ✅ Đoán <strong>đúng</strong> → +0đ, <strong style="color:#86EFAC">chuỗi +1</strong>, khiên bị hủy<br>
+        ❌ Đoán <strong>sai</strong> → trừ điểm bình thường, nhưng <strong style="color:#86EFAC">chuỗi được giữ nguyên!</strong><br>
+        <br>Mua trực tiếp tại từng trận trong Lịch đấu.
+      </div>
+      <div class="shop-price" style="font-size:14px;font-weight:700;color:var(--text3)">Mua tại từng trận trong Lịch đấu</div>
+      <button class="shop-btn" style="opacity:.5;cursor:default" disabled>Vào Lịch đấu để mua</button>
     </div>
     <div class="shop-card disabled">
       <div class="shop-icon">🎯</div>
@@ -1363,12 +1736,91 @@ function renderShop(u){
       <div class="shop-price dim">Sắp ra mắt</div>
       <button class="shop-btn" disabled>Sắp ra mắt</button>
     </div>
-    <div class="shop-card disabled">
-      <div class="shop-icon">🛡️</div>
-      <div class="shop-name">Khiên Bảo Vệ</div>
-      <div class="shop-desc">Bảo vệ khỏi bị trừ điểm cho 1 trận. Dự đoán sai vẫn không bị phạt.</div>
-      <div class="shop-price dim">Sắp ra mắt</div>
-      <button class="shop-btn" disabled>Sắp ra mắt</button>
+  </div>`;
+}
+
+/* ── RULES ── */
+function renderRules(){
+  return`<div class="pg-head"><div class="pg-title">📖 Luật Chơi</div><span class="badge badge-gold">WC2026</span></div>
+  <div class="rules-section">
+    <div class="rules-card">
+      <div class="rules-icon">🎯</div>
+      <div class="rules-title">Cách dự đoán</div>
+      <div class="rules-body">Trước mỗi trận đấu, bạn chọn một trong ba kết quả: <strong>Đội 1 thắng</strong>, <strong>Hòa</strong>, hoặc <strong>Đội 2 thắng</strong>. Dự đoán chỉ được đặt <strong>trước giờ đấu</strong> (giờ Việt Nam GMT+7). Sau khi trận bắt đầu, không thể thay đổi.</div>
+    </div>
+    <div class="rules-card">
+      <div class="rules-icon">⚡</div>
+      <div class="rules-title">Điểm phạt khi đoán sai</div>
+      <div class="rules-body">
+        <div class="rules-table">
+          <div class="rt-row hdr"><span>Vòng đấu</span><span>Phạt sai</span><span>Thưởng đúng</span></div>
+          <div class="rt-row"><span>🏟️ Vòng Bảng</span><span class="neg">−10đ</span><span class="zero">+0đ</span></div>
+          <div class="rt-row"><span>⚡ Vòng 32</span><span class="neg">−30đ</span><span class="zero">+0đ</span></div>
+          <div class="rt-row"><span>🎯 Vòng 16</span><span class="neg">−50đ</span><span class="zero">+0đ</span></div>
+          <div class="rt-row"><span>🏅 Tứ Kết</span><span class="neg">−60đ</span><span class="zero">+0đ</span></div>
+          <div class="rt-row"><span>🔥 Bán Kết</span><span class="neg">−120đ</span><span class="zero">+0đ</span></div>
+          <div class="rt-row"><span>🥉 Hạng Ba</span><span class="neg">−200đ</span><span class="zero">+0đ</span></div>
+          <div class="rt-row"><span>🏆 Chung Kết</span><span class="neg">−200đ</span><span class="zero">+0đ</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="rules-card streak-card">
+      <div class="rules-icon">🔥</div>
+      <div class="rules-title">Thưởng chuỗi đúng liên tiếp</div>
+      <div class="rules-body">
+        Mỗi lần đoán đúng, chuỗi của bạn tăng lên 1. Đoán sai hoặc bỏ trận sẽ phá chuỗi về 0.<br><br>
+        <div class="streak-milestones">
+          <div class="sm-item"><div class="sm-icon">🔥</div><div class="sm-n">5 trận</div><div class="sm-pts">+50đ</div></div>
+          <div class="sm-item gold"><div class="sm-icon">🔥🔥</div><div class="sm-n">10 trận</div><div class="sm-pts">+150đ</div></div>
+          <div class="sm-item legend"><div class="sm-icon">🔥🔥🔥</div><div class="sm-n">30 trận</div><div class="sm-pts">+500đ</div></div>
+        </div>
+        <div style="font-size:11px;color:var(--text4);margin-top:8px">Mỗi mốc chỉ thưởng một lần khi đạt đúng chuỗi đó (5, 10, 30). Chuỗi vượt qua mốc sẽ được thưởng tại đúng mốc đó.</div>
+      </div>
+    </div>
+    <div class="rules-card">
+      <div class="rules-icon">⭐</div>
+      <div class="rules-title">Ngôi Sao Hy Vọng</div>
+      <div class="rules-body">
+        Mua Ngôi Sao để tăng phần thưởng nhưng cũng tăng rủi ro cho 1 trận cụ thể.<br><br>
+        <div class="rules-table">
+          <div class="rt-row hdr"><span>Tình huống</span><span>Kết quả</span></div>
+          <div class="rt-row"><span>💸 Khi mua</span><span class="neg">−75% điểm phạt</span></div>
+          <div class="rt-row"><span>✅ Đoán đúng</span><span class="pos">+150% điểm phạt</span></div>
+          <div class="rt-row"><span>❌ Đoán sai</span><span class="neg">−điểm phạt bình thường thêm</span></div>
+        </div>
+        <div style="font-size:11px;color:var(--text4);margin-top:8px">Ví dụ Vòng Bảng (phạt −10đ): mua −7đ · đúng +15đ · sai −10đ thêm</div>
+      </div>
+    </div>
+    <div class="rules-card shield-rules-card">
+      <div class="rules-icon">🛡️</div>
+      <div class="rules-title">Khiên Bảo Kê — Bảo vệ chuỗi</div>
+      <div class="rules-body">
+        Khiên bảo vệ chuỗi đúng của bạn khi đoán sai. Giá khiên tăng theo chuỗi hiện tại.<br><br>
+        <div class="rules-table">
+          <div class="rt-row hdr"><span>Tier</span><span>Chuỗi</span><span>Giá</span></div>
+          <div class="rt-row"><span>Tier 1</span><span>0–4 trận</span><span class="neg">−20đ</span></div>
+          <div class="rt-row gold-row"><span>Tier 2</span><span>5–9 trận</span><span class="neg">−30đ</span></div>
+          <div class="rt-row legend-row"><span>Tier 3</span><span>10+ trận</span><span class="neg">−75đ</span></div>
+        </div>
+        <div class="rules-table" style="margin-top:8px">
+          <div class="rt-row hdr"><span>Tình huống</span><span>Kết quả</span></div>
+          <div class="rt-row"><span>✅ Đoán đúng</span><span class="pos">+0đ, chuỗi +1, khiên hủy</span></div>
+          <div class="rt-row"><span>❌ Đoán sai</span><span>Trừ điểm bình thường, <strong style="color:#86EFAC">chuỗi được giữ!</strong></span></div>
+        </div>
+        <div style="font-size:11px;color:var(--text4);margin-top:8px">Khiên mua trực tiếp tại từng trận trong Lịch đấu. Không thể dùng đồng thời với Ngôi Sao.</div>
+      </div>
+    </div>
+    <div class="rules-card">
+      <div class="rules-icon">💡</div>
+      <div class="rules-title">Mẹo chiến thuật</div>
+      <div class="rules-body">
+        <ul style="padding-left:16px;line-height:2">
+          <li>Bắt đầu bằng cách xây chuỗi ở Vòng Bảng (phạt thấp nhất)</li>
+          <li>Khi chuỗi đạt 4–5, hãy mua Khiên cho trận khó để bảo vệ mốc thưởng</li>
+          <li>Dùng Ngôi Sao khi bạn <strong>rất tự tin</strong> vào trận vòng nặng (Bán Kết, Chung Kết)</li>
+          <li>Không dự đoán cũng phá chuỗi — hãy đặt hết các trận dù không chắc</li>
+        </ul>
+      </div>
     </div>
   </div>`;
 }
@@ -1496,32 +1948,67 @@ function pred(mid,choice){
   if(!m||getStatus(m.date)!=='upcoming'){toast('Trận đấu đã bắt đầu, không thể đặt!','error');return;}
   if(!S.predictions[u.id])S.predictions[u.id]={};
   S.predictions[u.id][mid]={choice,matchId:mid,time:new Date().toISOString()};
+  saveLocal();
+  // Write only this user's predictions to Firebase immediately
+  fbSave('predictions/'+u.id, S.predictions[u.id]);
   const lbl=choice==='win'?m.team1+' thắng':choice==='draw'?'Hòa':m.team2+' thắng';
   toast('✅ Đã chọn: '+lbl,'success');render();
 }
-function useStar(mid){
+function buyStar(mid){
   const u=S.users.find(x=>x.id===S.session);if(!u)return;
   const m=S.matches.find(x=>x.id===mid);
-  if(!m||getStatus(m.date)!=='upcoming'){toast('Không thể dùng thẻ lúc này','error');return;}
-  const inv=S.stars[u.id]||0;
-  if(inv<=0){toast('Bạn không có Ngôi Sao Hy Vọng nào! Mua trong Shop.','error');return;}
+  if(!m||getStatus(m.date)!=='upcoming'){toast('Trận đã bắt đầu, không thể mua!','error');return;}
   if(!S.starUsed[u.id])S.starUsed[u.id]={};
-  if(S.starUsed[u.id][mid]){toast('Đã dùng thẻ cho trận này rồi','error');return;}
-  // Deduct from inventory
-  S.stars[u.id]=inv-1;
+  if(S.starUsed[u.id][mid]){toast('Đã mua Ngôi Sao cho trận này rồi','error');return;}
+  if(S.shieldUsed&&S.shieldUsed[u.id]&&S.shieldUsed[u.id][mid]){toast('Trận này đã mua Khiên rồi','error');return;}
+  const absPen=Math.abs(PEN[m.round||'g']||PEN.g);
+  const cost=Math.round(absPen*0.75);
   S.starUsed[u.id][mid]=true;
-  save();
-  toast('⭐ Ngôi Sao Hy Vọng đã được áp dụng cho trận này!','success');render();
+  saveLocal();
+  fbSave('starUsed/'+u.id, S.starUsed[u.id]);
+  toast(`⭐ Đã mua Ngôi Sao! −${cost}đ. Đúng: +${Math.round(absPen*1.5)}đ · Sai: −${absPen}đ thêm`,'success');render();
 }
-function claimStar(){
+function cancelStar(mid){
   const u=S.users.find(x=>x.id===S.session);if(!u)return;
-  // Purchase a star: cost -30 pts (tracked via stars count)
-  const inv=S.stars[u.id]||0;
-  // Check if user has at least 30 pts net (after existing costs) — optional guard
-  S.stars[u.id]=inv+1;
-  save();
-  toast('⭐ Đã mua Ngôi Sao Hy Vọng! −30 điểm đã được trừ. Vào Lịch đấu để dùng.','success');
-  render();
+  const m=S.matches.find(x=>x.id===mid);
+  if(!m||getStatus(m.date)!=='upcoming'){toast('Trận đã bắt đầu, không thể hủy!','error');return;}
+  if(!S.starUsed[u.id]||!S.starUsed[u.id][mid]){return;}
+  delete S.starUsed[u.id][mid];
+  saveLocal();
+  fbSave('starUsed/'+u.id, S.starUsed[u.id]);
+  toast('⭐ Đã hủy Ngôi Sao cho trận này','info');render();
+}
+function buyShield(mid){
+  const u=S.users.find(x=>x.id===S.session);if(!u)return;
+  const m=S.matches.find(x=>x.id===mid);
+  if(!m||getStatus(m.date)!=='upcoming'){toast('Trận đã bắt đầu, không thể mua!','error');return;}
+  if(!S.shieldUsed)S.shieldUsed={};
+  if(!S.shieldUsed[u.id])S.shieldUsed[u.id]={};
+  if(S.shieldUsed[u.id][mid]){toast('Đã mua Khiên cho trận này rồi','error');return;}
+  if((S.starUsed[u.id]||{})[mid]){toast('Trận này đã mua Ngôi Sao rồi','error');return;}
+  const streak=calcStreak(u.id);
+  const cost=shieldPrice(streak);
+  if(!S.shieldCosts)S.shieldCosts={};
+  if(!S.shieldCosts[u.id])S.shieldCosts[u.id]={};
+  S.shieldCosts[u.id][mid]=cost;
+  S.shieldUsed[u.id][mid]=true;
+  saveLocal();
+  fbSave('shieldUsed/'+u.id, S.shieldUsed[u.id]);
+  fbSave('shieldCosts/'+u.id, S.shieldCosts[u.id]);
+  const tier=streak>=10?'Tier 3':streak>=5?'Tier 2':'Tier 1';
+  toast(`🛡️ Đã mua Khiên (${tier})! −${cost}đ. Sai: trừ bình thường nhưng GIỮ chuỗi!`,'success');render();
+}
+function cancelShield(mid){
+  const u=S.users.find(x=>x.id===S.session);if(!u)return;
+  const m=S.matches.find(x=>x.id===mid);
+  if(!m||getStatus(m.date)!=='upcoming'){toast('Trận đã bắt đầu, không thể hủy!','error');return;}
+  if(!S.shieldUsed||!S.shieldUsed[u.id]||!S.shieldUsed[u.id][mid]){return;}
+  delete S.shieldUsed[u.id][mid];
+  if(S.shieldCosts&&S.shieldCosts[u.id]) delete S.shieldCosts[u.id][mid];
+  saveLocal();
+  fbSave('shieldUsed/'+u.id, S.shieldUsed[u.id]);
+  if(S.shieldCosts&&S.shieldCosts[u.id]) fbSave('shieldCosts/'+u.id, S.shieldCosts[u.id]);
+  toast('🛡️ Đã hủy Khiên cho trận này','info');render();
 }
 function saveHC(id){
   const m=S.matches.find(x=>x.id===id);if(!m)return;
@@ -1649,7 +2136,7 @@ function hardResetAll(){
   overlay.id='hr-modal';
   overlay.innerHTML=`<div class="modal-box" style="border-color:rgba(239,68,68,.6);max-width:400px">
     <div class="modal-icon">⚠️</div>
-    <div class="modal-title" style="color:var(--wc-red);font-size:22px">XÓA TOÀN BỘ DỮ LIỆU</div>
+    <div class="modal-title" style="color:#E07070;font-size:22px">XÓA TOÀN BỘ DỮ LIỆU</div>
     <div class="modal-msg">Thao tác này sẽ xóa:<br>
       <strong>• Tất cả tỷ số các trận đấu</strong><br>
       <strong>• Toàn bộ người chơi (trừ Admin)</strong><br>
@@ -1690,7 +2177,7 @@ function confirmHardReset(){
   S.users=initUsers();
   // 3. Clear all predictions, stars, session
   S.predictions={};
-  S.stars={};
+  S.stars={};S.shields={};
   S.starUsed={};
   S.session=null;
   // 4. Clear localStorage
@@ -1743,6 +2230,7 @@ function confirmDelete(uid,displayName){
   S.users=S.users.filter(x=>x.id!==uid);
   delete S.predictions[uid];
   delete S.stars[uid];
+  delete S.shields[uid];
   delete S.starUsed[uid];
   // Remove from Firebase
   if(window._fb){
